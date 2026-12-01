@@ -411,6 +411,7 @@
         $("saveBtn").disabled = false; return;
       }
       if (r.status === 401) { $("saveMsg").textContent = "Token မမှန်ပါ — အဆင့် ၁ မှာ ပြန်ထည့်ပါ။"; $("saveBtn").disabled = false; return; }
+      if (r.status === 403) { $("saveMsg").textContent = "Token မှာ ရေးခွင့် မရှိပါ (403) — token လုပ်တုန်း classic ဆိုရင် repo ကို အမှန်ခြစ်ပါ၊ fine-grained ဆိုရင် Contents ကို Read and write ထားပါ။ Token အသစ်ကို အဆင့် ၁ မှာ ပြန်ထည့်ပါ။"; $("saveBtn").disabled = false; return; }
       if (!r.ok) { $("saveMsg").textContent = "သိမ်းလို့ မရပါ (" + r.status + ") — ပြန်ကြိုးစားပါ။"; $("saveBtn").disabled = false; return; }
       var data = await r.json();
       origSha = data.content.sha;
