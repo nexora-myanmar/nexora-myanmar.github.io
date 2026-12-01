@@ -4,7 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0d0b08" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Nexora" />
     <title>Nexora Myanmar — စာအုပ်စင်</title>
     <meta name="description" content="Nexora Myanmar ၏ စာအုပ်များနှင့် ဆောင်းပါးများ — မဟာဗျူဟာ၊ စိတ်ပညာ၊ အတွေးအခေါ်နှင့် ဝတ္ထုများ စုစည်းထားသော ဒစ်ဂျစ်တယ် စာအုပ်စင်။ စာအုပ်အားလုံး မြန်မာဘာသာဖြင့် ရေးသားထားပါသည်။" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -711,6 +718,14 @@
       renderChips();
       renderShelf();
       renderArticles();
+    </script>
+    <script>
+      // Register the service worker so the bookshelf can be installed as an app (PWA).
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function (e) { console.warn('SW registration failed:', e); });
+        });
+      }
     </script>
   </body>
 </html>
