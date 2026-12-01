@@ -1,8 +1,8 @@
-// Nexora bookshelf service worker — v1.
+// Nexora bookshelf service worker — v2 (icons replaced with the Nexora hexagon logo, Dec 1, 2026).
 // Navigation requests (the bookshelf page) are network-first so edits made
 // from the admin page show up promptly; static assets are cache-first so the
 // shelf still opens offline once visited.
-const CACHE = 'nexora-v1';
+const CACHE = 'nexora-v2';
 const CORE = [
   '/',
  '/index.html',
