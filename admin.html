@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexora — Website ပြင်ဆင်ရန် (Admin)</title>
+<style>
+  :root { --bg:#0b0e14; --bg2:#11151f; --card:#161b28; --line:#2a3145; --ink:#e8e4d8; --soft:#a8a294; --faint:#7c7668; --gold:#c9a227; --gold2:#e3c766; --crimson:#c0392b; --green:#2e8b57; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Padauk","Noto Sans Myanmar",sans-serif; font-size:16px; line-height:1.6; }
+  .wrap { max-width:860px; margin:0 auto; padding:20px 16px 120px; }
+  h1 { font-family:"Noto Serif Myanmar",serif; font-size:26px; margin:6px 0 2px; }
+  h1 em { font-style:normal; color:var(--gold); }
+  .sub { color:var(--soft); margin:0 0 18px; font-size:15px; }
+  h2 { font-family:"Noto Serif Myanmar",serif; font-size:20px; margin:0 0 10px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:18px; }
+  .card p { margin:6px 0; color:var(--soft); font-size:15px; }
+  .card p b { color:var(--ink); }
+  label { display:block; font-size:14px; color:var(--soft); margin:12px 0 4px; }
+  input[type=text], input[type=number], input[type=password], textarea, select {
+    width:100%; background:var(--bg2); color:var(--ink); border:1px solid var(--line);
+    border-radius:8px; padding:10px 12px; font-family:inherit; font-size:15px;
+  }
+  textarea { min-height:64px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--gold); border-color:var(--gold); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+  .row > * { flex:1 1 140px; }
+  .btn { display:inline-block; background:var(--gold); color:#14100a; border:0; border-radius:8px;
+    padding:11px 18px; font-family:inherit; font-size:16px; font-weight:700; cursor:pointer; margin-top:12px; }
+  .btn:hover { background:var(--gold2); }
+  .btn.ghost { background:transparent; color:var(--gold); border:1px solid var(--gold); }
+  .btn.danger { background:transparent; color:#e57373; border:1px solid #7a2e2e; }
+  .btn.small { padding:7px 12px; font-size:14px; margin-top:0; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .status { border-radius:8px; padding:10px 14px; margin:10px 0; font-size:15px; display:none; }
+  .status.ok { display:block; background:#123322; color:#9ed6b4; border:1px solid #2e8b57; }
+  .status.err { display:block; background:#3a1414; color:#f0a8a0; border:1px solid #7a2e2e; }
+  .status.info { display:block; background:#1a2233; color:#a9c3e8; border:1px solid #33507a; }
+  .book { border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:12px; background:var(--bg2); }
+  .book .head { display:flex; gap:8px; align-items:center; }
+  .book .head .num { color:var(--faint); font-size:14px; min-width:28px; }
+  .book .head input { flex:1; font-weight:700; }
+  .checks { display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; }
+  .checks label { display:inline-flex; gap:6px; align-items:center; margin:0; color:var(--ink); font-size:15px; cursor:pointer; }
+  .checks input { width:18px; height:18px; accent-color:var(--gold); }
+  .minirow { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .minirow .btn { margin-top:0; }
+  details { margin-top:10px; }
+  details summary { cursor:pointer; color:var(--gold); font-size:14px; }
+  .count { color:var(--faint); font-size:14px; }
+  .savebar { position:fixed; left:0; right:0; bottom:0; background:#10141d; border-top:1px solid var(--line); padding:12px 16px; }
+  .savebar .inner { max-width:860px; margin:0 auto; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .savebar .msg { color:var(--soft); font-size:15px; }
+  ol.steps { margin:8px 0; padding-left:22px; color:var(--soft); font-size:15px; }
+  ol.steps li { margin-bottom:6px; }
+  ol.steps code, code { background:var(--bg2); border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-size:14px; color:var(--gold2); }
+  a { color:var(--gold2); }
+  .topnav { display:flex; gap:14px; flex-wrap:wrap; font-size:15px; margin-bottom:8px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topnav">
+    <a href="index.html">← Website ကြည့်ရန်</a>
+    <a href="https://github.com/nexora-myanmar/nexora-myanmar.github.io" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+  <h1>NEX<em>O</em>RA — Website ပြင်ဆင်ရန်</h1>
+  <p class="sub">စာအုပ်အသစ် ထည့်တာ၊ ဈေးနှုန်း ပြောင်းတာ၊ ဆောင်းပါး ပြင်တာတွေကို ဒီကနေ လုပ်နိုင်ပါတယ်။ သိမ်းလိုက်ရင် ၁ မိနစ်ခန့်အတွင်း website မှာ ပြောင်းလဲသွားပါမယ်။</p>
+
+  <!-- Token setup -->
+  <div class="card" id="setupCard">
+    <h2>အဆင့် ၁ — GitHub Token ထည့်ပါ</h2>
+    <p>ဒီစာမျက်နှာက သင့် GitHub repo ကို ပြင်ဖို့ <b>token</b> တစ်ခု လိုပါတယ်။ Token က သင့် browser ထဲမှာပဲ သိမ်းထားပါတယ် — ဘယ်သူ့ကိုမှ မပို့ပါဘူး၊ ကျွန်တော်လည်း မမြင်ရပါဘူး။</p>
+    <p><b>Token ယူနည်း (တစ်ခါပဲ လုပ်ရပါတယ်)</b></p>
+    <ol class="steps">
+      <li><a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">GitHub → Personal access tokens</a> ကို ဖွင့်ပါ။</li>
+      <li><b>Generate new token</b> ကို နှိပ် → <b>Fine-grained token</b> ကို ရွေးပါ။</li>
+      <li>Token name မှာ <code>nexora-admin</code> လို့ ရိုက်ပါ။</li>
+      <li><b>Repository access</b> မှာ <b>Only select repositories</b> ကို ရွေး → <code>nexora-myanmar.github.io</code> ကို ရွေးပါ။</li>
+      <li><b>Repository permissions</b> အောက်က <b>Contents</b> ကို <b>Read and write</b> လို့ ထားပါ။</li>
+      <li><b>Generate token</b> နှိပ်ပြီး ရလာတဲ့ token ကို ကူးယူ (တစ်ခါပဲ ပြပါတယ်) → အောက်မှာ paste လုပ်ပြီး သိမ်းပါ။</li>
+    </ol>
+    <label for="tokenInput">GitHub token (github_pat_… နဲ့ စပါတယ်)</label>
+    <div class="row">
+      <input type="password" id="tokenInput" placeholder="github_pat_..." autocomplete="off" style="flex:3 1 260px">
+      <button class="btn ghost small" type="button" id="toggleToken">ပြရန်</button>
+    </div>
+    <button class="btn" type="button" id="saveTokenBtn">Token သိမ်းပြီး ချိတ်ဆက်မှု စမ်းပါ</button>
+    <button class="btn danger" type="button" id="clearTokenBtn">ဒီ browser က Token ဖျက်ရန်</button>
+    <div class="status" id="tokenStatus"></div>
+  </div>
+
+  <!-- Load -->
+  <div class="card">
+    <h2>အဆင့် ၂ — Website အချက်အလက် ဖတ်ရန်</h2>
+    <p>Token ချိတ်ပြီးရင် အောက်က ခလုတ်ကို နှိပ်ပါ — GitHub ပေါ်က စာအုပ်စာရင်းကို ဖတ်လာပါမယ်။</p>
+    <button class="btn" type="button" id="loadBtn" disabled>Website အချက်အလက် ဖတ်ရန်</button>
+    <span class="count" id="loadInfo"></span>
+    <div class="status" id="loadStatus"></div>
+  </div>
+
+  <!-- Books -->
+  <div class="card hidden" id="booksCard">
+    <h2>စာအုပ်များ <span class="count" id="bookCount"></span></h2>
+    <label for="bookSearch">ရှာရန်</label>
+    <input type="text" id="bookSearch" placeholder="စာအုပ်ခေါင်းစဉ် ရိုက်ရှာပါ…">
+    <div id="bookList" style="margin-top:14px;"></div>
+    <button class="btn ghost" type="button" id="addBookBtn">+ စာအုပ်အသစ် ထည့်ရန်</button>
+  </div>
+
+  <!-- Articles -->
+  <div class="card hidden" id="articlesCard">
+    <h2>ဆောင်းပါးများ <span class="count" id="articleCount"></span></h2>
+    <div id="articleList" style="margin-top:14px;"></div>
+    <button class="btn ghost" type="button" id="addArticleBtn">+ ဆောင်းပါးအသစ် ထည့်ရန်</button>
+  </div>
+
+  <!-- Bundle -->
+  <div class="card hidden" id="bundleCard">
+    <h2>Launch Bundle ဈေးနှုန်း</h2>
+    <div class="row">
+      <div><label for="bundleWas">မူလဈေး (ကျပ်)</label><input type="number" id="bundleWas" min="0" step="500"></div>
+      <div><label for="bundleNow">အတွဲလိုက်ဈေး (ကျပ်)</label><input type="number" id="bundleNow" min="0" step="500"></div>
+      <div><label>သက်သာမည့်ပမာဏ</label><input type="text" id="bundleSave" disabled></div>
+    </div>
+  </div>
+</div>
+
+<div class="savebar hidden" id="saveBar">
+  <div class="inner">
+    <span class="msg" id="saveMsg">ပြောင်းလဲမှု မရှိသေးပါ</span>
+    <button class="btn" type="button" id="saveBtn" disabled>Website ပေါ် တင်ရန် (Save &amp; Publish)</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var OWNER = "nexora-myanmar", REPO = "nexora-myanmar.github.io", BRANCH = "main", PATH = "index.html";
+  var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + PATH;
+  var CATS = {
+    strategy: "မဟာဗျူဟာ နှင့် စီးပွားရေး",
+    mind: "စိတ်နှင့် အောင်မြင်ရေး",
+    phil: "အတွေးအခေါ်နှင့် ဝိညာဉ်ရေး",
+    fiction: "ဝတ္ထုနှင့် ဖန်တီးရေး",
+    coll: "စုစည်းမှုများ"
+  };
+  var LS_KEY = "nexora_admin_token";
+  var token = localStorage.getItem(LS_KEY) || "";
+  var origSource = "", origSha = "", books = [], articles = [], bundle = { was: 33000, now: 25000 };
+  var snapshot = "";
+  var loaded = false;
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function show(el, kind, msg) { el.className = "status " + kind; el.textContent = msg; }
+  function utf8ToB64(str) {
+    var bytes = new TextEncoder().encode(str), bin = "", chunk = 0x8000, i;
+    for (i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    return btoa(bin);
+  }
+  function b64ToUtf8(b64) {
+    var bin = atob(b64.replace(/\s/g, "")), bytes = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function gh(method, body) {
+    return fetch(API + "?ref=" + BRANCH, {
+      method: method,
+      headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28" },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  }
+
+  /* ---------- token ---------- */
+  var tokenInput = $("tokenInput");
+  if (token) { tokenInput.value = token; $("loadBtn").disabled = false; }
+  $("toggleToken").addEventListener("click", function () {
+    var showPw = tokenInput.type === "password";
+    tokenInput.type = showPw ? "text" : "password";
+    this.textContent = showPw ? "ဖျောက်ရန်" : "ပြရန်";
+  });
+  $("saveTokenBtn").addEventListener("click", async function () {
+    var t = tokenInput.value.trim();
+    if (!t) { show($("tokenStatus"), "err", "Token ကို အရင် paste လုပ်ပါ။"); return; }
+    token = t;
+    localStorage.setItem(LS_KEY, token);
+    show($("tokenStatus"), "info", "ချိတ်ဆက်မှု စမ်းနေသည်…");
+    try {
+      var r = await fetch("https://api.github.com/repos/" + OWNER + "/" + REPO, {
+        headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28" }
+      });
+      if (r.status === 401) { show($("tokenStatus"), "err", "Token မမှန်ပါ — token ကို ပြန်စစ်ပြီး အသစ်ကူးပါ။"); return; }
+      if (r.status === 403) { show($("tokenStatus"), "err", "Token မှာ ခွင့်ပြုချက် မလုံလောက်ပါ — Contents: Read and write ပေးထားဖို့ စစ်ပါ။"); return; }
+      if (!r.ok) { show($("tokenStatus"), "err", "ချိတ်ဆက်မှု မအောင်မြင်ပါ (" + r.status + ") — အင်တာနက် စစ်ပြီး ပြန်ကြိုးစားပါ။"); return; }
+      show($("tokenStatus"), "ok", "ချိတ်ဆက်မှု အောင်မြင်သည် — " + OWNER + "/" + REPO);
+      $("loadBtn").disabled = false;
+      loadSite();
+    } catch (e) { show($("tokenStatus"), "err", "ချိတ်ဆက်မှု မအောင်မြင်ပါ — " + e.message); }
+  });
+  $("clearTokenBtn").addEventListener("click", function () {
+    localStorage.removeItem(LS_KEY); token = ""; tokenInput.value = "";
+    $("loadBtn").disabled = true;
+    show($("tokenStatus"), "info", "ဒီ browser က Token ကို ဖျက်လိုက်ပါပြီ။");
+  });
+
+  /* ---------- load & parse ---------- */
+  function extractArray(src, varName) {
+    var startMarker = "var " + varName + " = [";
+    var s = src.indexOf(startMarker);
+    if (s < 0) throw new Error(varName + " ကို ဖိုင်ထဲမှာ မတွေ့ပါ");
+    var arrStart = s + startMarker.length;
+    var endMarker = "\n      ];";
+    var e = src.indexOf(endMarker, arrStart);
+    if (e < 0) throw new Error(varName + " ရဲ့ အပိတ်ကို မတွေ့ပါ");
+    var inner = src.slice(arrStart, e);
+    var arr = (new Function("return [" + inner + "]"))();
+    return { arr: arr, start: s, end: e + endMarker.length };
+  }
+  function parseBundle(src) {
+    var was = src.match(/<span class="was">([\d,]+) ကျပ်<\/span>/);
+    var now = src.match(/<span class="now">([\d,]+) <small/);
+    return {
+      was: was ? parseInt(was[1].replace(/,/g, ""), 10) : 33000,
+      now: now ? parseInt(now[1].replace(/,/g, ""), 10) : 25000
+    };
+  }
+  async function loadSite() {
+    if (!token) { show($("loadStatus"), "err", "Token အရင် ထည့်ပါ။"); return; }
+    show($("loadStatus"), "info", "GitHub ကနေ ဖတ်နေသည်…");
+    try {
+      var r = await gh("GET");
+      if (r.status === 401) { show($("loadStatus"), "err", "Token မမှန်ပါ — အဆင့် ၁ မှာ ပြန်ထည့်ပါ။"); return; }
+      if (!r.ok) { show($("loadStatus"), "err", "ဖတ်လို့ မရပါ (" + r.status + ")"); return; }
+      var data = await r.json();
+      origSource = b64ToUtf8(data.content);
+      origSha = data.sha;
+      books = extractArray(origSource, "BOOKS").arr;
+      articles = extractArray(origSource, "ARTICLES").arr;
+      bundle = parseBundle(origSource);
+      loaded = true;
+      snapshot = JSON.stringify({ b: books, a: articles, u: bundle });
+      $("loadInfo").textContent = "ဖတ်ပြီး — စာအုပ် " + books.length + " အုပ် · ဆောင်းပါး " + articles.length + " ခု";
+      show($("loadStatus"), "ok", "ဖတ်ပြီးပါပြီ — အောက်မှာ ပြင်နိုင်ပါပြီ။");
+      $("booksCard").classList.remove("hidden");
+      $("articlesCard").classList.remove("hidden");
+      $("bundleCard").classList.remove("hidden");
+      $("saveBar").classList.remove("hidden");
+      renderBooks(); renderArticles(); renderBundle();
+      updateDirty();
+    } catch (e) { show($("loadStatus"), "err", "ဖတ်လို့ မရပါ — " + e.message); }
+  }
+  $("loadBtn").addEventListener("click", loadSite);
+
+  /* ---------- books UI ---------- */
+  function renderBooks() {
+    var q = ($("bookSearch").value || "").trim().toLowerCase();
+    var list = $("bookList"); list.innerHTML = "";
+    $("bookCount").textContent = "· " + books.length + " အုပ်";
+    books.forEach(function (b, i) {
+      if (q && b.t.toLowerCase().indexOf(q) === -1) return;
+      var div = document.createElement("div");
+      div.className = "book";
+      var opts = Object.keys(CATS).map(function (k) {
+        return '<option value="' + k + '"' + (b.c === k ? " selected" : "") + ">" + CATS[k] + "</option>";
+      }).join("");
+      div.innerHTML =
+        '<div class="head"><span class="num">' + (i + 1) + '</span>' +
+        '<input type="text" data-f="t" value="' + esc(b.t) + '" placeholder="စာအုပ်ခေါင်းစဉ်"></div>' +
+        '<div class="row" style="margin-top:10px;">' +
+        '<div><label>အမျိုးအစား</label><select data-f="c">' + opts + "</select></div>" +
+        '<div><label>ဈေးနှုန်း (ကျပ်) — မရောင်းသေးရင် ဗလာထား</label><input type="number" data-f="price" min="0" step="500" value="' + (b.price ? b.price : "") + '" placeholder="ဥပမာ 9000"></div>' +
+        "</div>" +
+        '<div class="checks">' +
+        '<label><input type="checkbox" data-f="feat"' + (b.feat ? " checked" : "") + "> အထူးရွေးချယ် (ထိပ်မှာ ပြရန်)</label>" +
+        '<label><input type="checkbox" data-f="soon"' + (b.soon ? " checked" : "") + "> မကြာမီ</label>" +
+        "</div>" +
+        '<details><summary>အကျဉ်းချုပ် (note) ပြင်/ထည့်</summary>' +
+        '<textarea data-f="note" placeholder="စာအုပ်အကြောင်း အကျဉ်းချုပ်…">' + esc(b.note || "") + "</textarea></details>" +
+        '<div class="minirow">' +
+        '<button class="btn ghost small" type="button" data-act="up">↑ အထက်</button>' +
+        '<button class="btn ghost small" type="button" data-act="down">↓ အောက်</button>' +
+        '<button class="btn danger small" type="button" data-act="del">ဖျက်ရန်</button>' +
+        "</div>";
+      div.querySelectorAll("[data-f]").forEach(function (el) {
+        el.addEventListener("input", function () {
+          var f = el.getAttribute("data-f");
+          if (f === "price") { b.price = el.value === "" ? undefined : parseInt(el.value, 10) || 0; }
+          else if (f === "feat" || f === "soon") { b[f] = el.checked; }
+          else { b[f] = el.value; }
+          updateDirty();
+        });
+        el.addEventListener("change", function () {
+          var f = el.getAttribute("data-f");
+          if (f === "feat" || f === "soon") { b[f] = el.checked; updateDirty(); }
+          if (f === "c") { b.c = el.value; updateDirty(); }
+        });
+      });
+      div.querySelectorAll("[data-act]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var act = btn.getAttribute("data-act");
+          if (act === "up" && i > 0) { var t = books[i - 1]; books[i - 1] = books[i]; books[i] = t; }
+          if (act === "down" && i < books.length - 1) { var t2 = books[i + 1]; books[i + 1] = books[i]; books[i] = t2; }
+          if (act === "del") { if (!confirm("“" + (b.t || "ဒီစာအုပ်") + "” ကို ဖျက်မှာ သေချာလား?")) return; books.splice(i, 1); }
+          renderBooks(); updateDirty();
+        });
+      });
+      list.appendChild(div);
+    });
+  }
+  $("bookSearch").addEventListener("input", renderBooks);
+  $("addBookBtn").addEventListener("click", function () {
+    books.push({ t: "စာအုပ်အသစ်", c: "mind", l: "MY" });
+    renderBooks(); updateDirty();
+    window.scrollTo(0, document.body.scrollHeight);
+  });
+
+  /* ---------- articles UI ---------- */
+  function renderArticles() {
+    var list = $("articleList"); list.innerHTML = "";
+    $("articleCount").textContent = "· " + articles.length + " ခု";
+    articles.forEach(function (a, i) {
+      var div = document.createElement("div");
+      div.className = "book";
+      div.innerHTML =
+        '<div class="head"><span class="num">' + (i + 1) + '</span>' +
+        '<input type="text" data-f="title" value="' + esc(a.title) + '" placeholder="ဆောင်းပါး ခေါင်းစဉ်"></div>' +
+        '<div class="row" style="margin-top:10px;">' +
+        '<div><label>စီးရီး</label><input type="text" data-f="series" value="' + esc(a.series || "") + '"></div>' +
+        '<div><label>ရက်စွဲ</label><input type="text" data-f="date" value="' + esc(a.date || "") + '"></div>' +
+        "</div>" +
+        '<label>အကျဉ်းချုပ်</label><textarea data-f="note">' + esc(a.note || "") + "</textarea>" +
+        '<div class="checks"><label><input type="checkbox" data-f="soon"' + (a.soon ? " checked" : "") + "> မကြာမီ</label></div>" +
+        '<div class="minirow"><button class="btn danger small" type="button" data-act="del">ဖျက်ရန်</button></div>';
+      div.querySelectorAll("[data-f]").forEach(function (el) {
+        el.addEventListener("input", function () {
+          var f = el.getAttribute("data-f");
+          if (f === "soon") { a.soon = el.checked; } else { a[f] = el.value; }
+          updateDirty();
+        });
+        el.addEventListener("change", function () {
+          if (el.getAttribute("data-f") === "soon") { a.soon = el.checked; updateDirty(); }
+        });
+      });
+      div.querySelector("[data-act=del]").addEventListener("click", function () {
+        if (!confirm("“" + (a.title || "ဒီဆောင်းပါး") + "” ကို ဖျက်မှာ သေချာလား?")) return;
+        articles.splice(i, 1); renderArticles(); updateDirty();
+      });
+      list.appendChild(div);
+    });
+  }
+  $("addArticleBtn").addEventListener("click", function () {
+    articles.push({ date: "", series: "Peter Drucker", title: "ဆောင်းပါးအသစ်", note: "" });
+    renderArticles(); updateDirty();
+  });
+
+  /* ---------- bundle UI ---------- */
+  function renderBundle() {
+    $("bundleWas").value = bundle.was;
+    $("bundleNow").value = bundle.now;
+    $("bundleSave").value = fmt(bundle.was - bundle.now) + " ကျပ် သက်သာမည်";
+  }
+  $("bundleWas").addEventListener("input", function () { bundle.was = parseInt(this.value, 10) || 0; $("bundleSave").value = fmt(bundle.was - bundle.now) + " ကျပ် သက်သာမည်"; updateDirty(); });
+  $("bundleNow").addEventListener("input", function () { bundle.now = parseInt(this.value, 10) || 0; $("bundleSave").value = fmt(bundle.was - bundle.now) + " ကျပ် သက်သာမည်"; updateDirty(); });
+
+  /* ---------- dirty / save ---------- */
+  function updateDirty() {
+    if (!loaded) return;
+    var dirty = JSON.stringify({ b: books, a: articles, u: bundle }) !== snapshot;
+    $("saveBtn").disabled = !dirty;
+    $("saveMsg").textContent = dirty ? "သိမ်းရန် ပြောင်းလဲမှု ရှိသည် — မသိမ်းရသေးပါ" : "ပြောင်းလဲမှု မရှိပါ — သိမ်းပြီးသား ဖြစ်ပါသည်";
+  }
+  function bookToJS(b) {
+    var p = ["t: " + JSON.stringify(b.t || ""), "c: " + JSON.stringify(b.c || "mind"), 'l: "MY"'];
+    if (b.price !== undefined && b.price !== "" && b.price !== null) p.push("price: " + Number(b.price));
+    if (b.feat) p.push("feat: true");
+    if (b.soon) p.push("soon: true");
+    if (b.note) p.push("note: " + JSON.stringify(b.note));
+    return "{ " + p.join(", ") + " }";
+  }
+  function articleToJS(a) {
+    var p = ["date: " + JSON.stringify(a.date || ""), "series: " + JSON.stringify(a.series || ""), "title: " + JSON.stringify(a.title || ""), "note: " + JSON.stringify(a.note || "")];
+    if (a.soon) p.push("soon: true");
+    return "{ " + p.join(", ") + " }";
+  }
+  function buildSource() {
+    var src = origSource;
+    var bk = extractArray(src, "BOOKS");
+    var booksJS = "var BOOKS = [\n" + books.map(function (b) { return "        " + bookToJS(b); }).join(",\n") + "\n      ];";
+    src = src.slice(0, bk.start) + booksJS + src.slice(bk.end);
+    var ar = extractArray(src, "ARTICLES");
+    var artJS = "var ARTICLES = [\n" + articles.map(function (a) { return "        " + articleToJS(a); }).join(",\n") + "\n      ];";
+    src = src.slice(0, ar.start) + artJS + src.slice(ar.end);
+    src = src.replace(/<span class="was">[\d,]+ ကျပ်<\/span>/, '<span class="was">' + fmt(bundle.was) + ' ကျပ်</span>');
+    src = src.replace(/<span class="now">[\d,]+ <small style="font-size:16px;">ကျပ်<\/small><\/span>/, '<span class="now">' + fmt(bundle.now) + ' <small style="font-size:16px;">ကျပ်</small></span>');
+    src = src.replace(/<span class="save">[\d,]+ ကျပ် သက်သာမည်<\/span>/, '<span class="save">' + fmt(bundle.was - bundle.now) + ' ကျပ် သက်သာမည်</span>');
+    return src;
+  }
+  $("saveBtn").addEventListener("click", async function () {
+    if (!loaded) return;
+    if (!confirm("ပြောင်းလဲမှုတွေကို Website ပေါ် တင်မှာ သေချာလား? (၁ မိနစ်ခန့်အတွင်း လူတိုင်း မြင်ရမည်)")) return;
+    $("saveBtn").disabled = true;
+    $("saveMsg").textContent = "တင်နေသည်…";
+    try {
+      var newSrc = buildSource();
+      var r = await gh("PUT", { message: "Update bookshelf via admin page", content: utf8ToB64(newSrc), sha: origSha, branch: BRANCH });
+      if (r.status === 409) {
+        $("saveMsg").textContent = "တစ်ခြားနေရာက ဖိုင်ကို ပြောင်းထားလို့ သိမ်းမရပါ — စာမျက်နှာကို ပြန်ဖွင့်ပြီး ပြန်လုပ်ပါ။";
+        $("saveBtn").disabled = false; return;
+      }
+      if (r.status === 401) { $("saveMsg").textContent = "Token မမှန်ပါ — အဆင့် ၁ မှာ ပြန်ထည့်ပါ။"; $("saveBtn").disabled = false; return; }
+      if (!r.ok) { $("saveMsg").textContent = "သိမ်းလို့ မရပါ (" + r.status + ") — ပြန်ကြိုးစားပါ။"; $("saveBtn").disabled = false; return; }
+      var data = await r.json();
+      origSha = data.content.sha;
+      origSource = newSrc;
+      snapshot = JSON.stringify({ b: books, a: articles, u: bundle });
+      $("saveMsg").innerHTML = "သိမ်းပြီးပါပြီ ✓ — ၁ မိနစ်ခန့် စောင့်ရင် <a href=\"index.html\">Website</a> မှာ ပြောင်းလဲသွားပါမယ်။";
+      updateDirty();
+    } catch (e) {
+      $("saveMsg").textContent = "သိမ်းလို့ မရပါ — " + e.message;
+      $("saveBtn").disabled = false;
+    }
+  });
+
+  /* auto-load if a token is already saved */
+  if (token) loadSite();
+})();
+</script>
+</body>
+</html>
