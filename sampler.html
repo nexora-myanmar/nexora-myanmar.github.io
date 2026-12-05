@@ -25,7 +25,10 @@
   var q = new URLSearchParams(location.search);
   var page = parseInt(q.get('page') || '1', 10) || 1;
   var book = q.get('book') || '';
-  document.getElementById('pdf').src = 'bundle-5-books-sampler.pdf#page=' + page;
+  var file = q.get('file') || 'bundle-5-books-sampler.pdf';
+  if (!/^(bundle-5-books-sampler|sample-[a-z0-9-]+)\.pdf$/.test(file)) file = 'bundle-5-books-sampler.pdf';
+  var isBundle = file === 'bundle-5-books-sampler.pdf';
+  document.getElementById('pdf').src = file + (isBundle ? '#page=' + page : '');
   if (book) {
     document.getElementById('ttl').innerHTML =
       'နမူနာ စာမြည်း — ' + book.replace(/</g, '&lt;') + ' <small>· Nexora Myanmar</small>';

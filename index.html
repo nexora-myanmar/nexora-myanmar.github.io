@@ -608,10 +608,10 @@
          သင်မသိသောဘုရားသခင် listing are shown once only. */
       var BOOKS = [
         { t: "မြင့်မြင့်တွေး မြင့်မြင့်ကြံ", c: "mind", l: "MY", soon: true, note: "ချုံကြားမှ ဘုံဖျားသို့ — Scarcity Mindset မှ လွတ်မြောက်၍ စိတ်နေမြင့်မားစွာ အောင်မြင်ချမ်းသာနည်း။ လက်ရှိ ရေးသားပြင်ဆင်နေဆဲ ဖြစ်ပြီး မကြာမီ ရရှိပါမည်။" },
-        { t: "Psychology of Wealth", c: "mind", l: "MY", price: 5000, feat: true, img: "covers/cover-psychology-of-wealth.jpg", sp: 4, note: "ငွေကြေးနှင့် ပတ်သက်သော စိတ်ပညာ — ချမ်းသာမှုကို တည်ဆောက်သူနှင့် ဖျက်ဆီးသူ စိတ်ထားများ၏ ကွာခြားချက်ကို လေ့လာထားသော စာအုပ်။" },
-        { t: "The Modern Corporate Prince", c: "strategy", l: "MY", price: 5000, feat: true, img: "covers/cover-modern-corporate-prince.jpg", sp: 17, note: "Machiavelli ၏ The Prince ကို ခေတ်သစ် ကုမ္ပဏီလောကအတွက် ပြန်လည် အနက်ဖွင့်ထားသော အာဏာ၊ ရုံးတွင်းနိုင်ငံရေးနှင့် ဦးဆောင်မှုဆိုင်ရာ လက်တွေ့လမ်းညွှန်။" },
-        { t: "Sun Zu in Office", c: "strategy", l: "MY", price: 5000, feat: true, img: "covers/cover-sun-zu-in-office.jpg", sp: 28, note: "Sun Tzu ၏ စစ်ပညာကျမ်း The Art of War ကို ရုံးခန်းနှင့် စီးပွားရေး ပြိုင်ဆိုင်မှုမှာ အသုံးချနည်း — မဟာဗျူဟာကို နေ့စဉ် အလုပ်ခွင်တွင် လက်တွေ့ သုံးစွဲနည်း။" },
-        { t: "30 Mental Models", c: "mind", l: "MY", price: 5000, feat: true, img: "covers/cover-30-mental-models.jpg", sp: 40, note: "ဆုံးဖြတ်ချက်ကောင်းများ ချမှတ်နိုင်ရန် နေ့စဉ် အသုံးချနိုင်သော စိတ်ပုံစံ (Mental Model) ၃၀ ကို စုစည်းထားသော လက်စွဲစာအုပ်။" },
+        { t: "Psychology of Wealth", c: "mind", l: "MY", price: 5000, feat: true, img: "covers/cover-psychology-of-wealth.jpg", sp: 4, sf: "sample-psychology-of-wealth.pdf", note: "ငွေကြေးနှင့် ပတ်သက်သော စိတ်ပညာ — ချမ်းသာမှုကို တည်ဆောက်သူနှင့် ဖျက်ဆီးသူ စိတ်ထားများ၏ ကွာခြားချက်ကို လေ့လာထားသော စာအုပ်။" },
+        { t: "The Modern Corporate Prince", c: "strategy", l: "MY", price: 5000, feat: true, img: "covers/cover-modern-corporate-prince.jpg", sp: 17, sf: "sample-modern-corporate-prince.pdf", note: "Machiavelli ၏ The Prince ကို ခေတ်သစ် ကုမ္ပဏီလောကအတွက် ပြန်လည် အနက်ဖွင့်ထားသော အာဏာ၊ ရုံးတွင်းနိုင်ငံရေးနှင့် ဦးဆောင်မှုဆိုင်ရာ လက်တွေ့လမ်းညွှန်။" },
+        { t: "Sun Zu in Office", c: "strategy", l: "MY", price: 5000, feat: true, img: "covers/cover-sun-zu-in-office.jpg", sp: 28, sf: "sample-sun-zu-in-office.pdf", note: "Sun Tzu ၏ စစ်ပညာကျမ်း The Art of War ကို ရုံးခန်းနှင့် စီးပွားရေး ပြိုင်ဆိုင်မှုမှာ အသုံးချနည်း — မဟာဗျူဟာကို နေ့စဉ် အလုပ်ခွင်တွင် လက်တွေ့ သုံးစွဲနည်း။" },
+        { t: "30 Mental Models", c: "mind", l: "MY", price: 5000, feat: true, img: "covers/cover-30-mental-models.jpg", sp: 40, sf: "sample-30-mental-models.pdf", note: "ဆုံးဖြတ်ချက်ကောင်းများ ချမှတ်နိုင်ရန် နေ့စဉ် အသုံးချနိုင်သော စိတ်ပုံစံ (Mental Model) ၃၀ ကို စုစည်းထားသော လက်စွဲစာအုပ်။" },
         { t: "The Silicon Prince", c: "strategy", l: "MY" },
         { t: "The War Boardroom", c: "strategy", l: "MY" },
         { t: "The Shadow of the Boardroom", c: "strategy", l: "MY" },
@@ -630,7 +630,7 @@
         { t: "မဟာဗျူဟာမြောက်အန္တရာယ်", c: "strategy", l: "MY" },
         { t: "ဘုရားသခင်၏မဟာဗျူဟာ", c: "strategy", l: "MY" },
         { t: "ကမ္ဘာ့ရှေးကျမ်းများ၏ စီးပွားရေး၊လူမှုရေးဥာဏ်", c: "strategy", l: "MY" },
-        { t: "30 Unspoken Rules", c: "mind", l: "MY", price: 5000, feat: true, img: "covers/cover-30-unspoken-rules.jpg", sp: 64, note: "အလုပ်ခွင်နှင့် လူမှုဘဝတွင် ဘယ်သူမှ ထုတ်ဖော်မပြောသော စည်းမျဉ်း ၃၀ ကို စုစည်းထားသော လက်စွဲစာအုပ်။" },
+        { t: "30 Unspoken Rules", c: "mind", l: "MY", price: 5000, feat: true, img: "covers/cover-30-unspoken-rules.jpg", sp: 64, sf: "sample-30-unspoken-rules.pdf", note: "အလုပ်ခွင်နှင့် လူမှုဘဝတွင် ဘယ်သူမှ ထုတ်ဖော်မပြောသော စည်းမျဉ်း ၃၀ ကို စုစည်းထားသော လက်စွဲစာအုပ်။" },
         { t: "Theory of Human Code", c: "mind", l: "MY" },
         { t: "Megamind Method", c: "mind", l: "MY" },
         { t: "101 ways to Zen", c: "mind", l: "MY" },
@@ -720,7 +720,8 @@
         var savedTxt = saved[book.id] ? "✓ စာရင်းထဲတွင် ရှိပြီ" : "+ ဖတ်ရန်စာရင်း";
         var buyBtns = "";
         if (book.price && book.sp) {
-          buyBtns = '<a class="mini-btn mini-link" href="sampler.html?page=' + book.sp + '&book=' + encodeURIComponent(book.t) + '">နမူနာ စာမြည်း</a>' +
+          var sampleHref = book.sf ? 'sampler.html?file=' + book.sf + '&book=' + encodeURIComponent(book.t) : 'sampler.html?page=' + book.sp + '&book=' + encodeURIComponent(book.t);
+          buyBtns = '<a class="mini-btn mini-link" href="' + sampleHref + '">နမူနာ စာမြည်း</a>' +
             '<a class="mini-btn mini-link gold" href="https://t.me/Nexoramyanmarmm?text=' + encodeURIComponent('စာအုပ် မှာယူလိုပါတယ် — ' + book.t + ' (' + fmtPrice(book.price) + ' ကျပ်)') + '" target="_blank" rel="noopener">ဝယ်ရန်</a>';
         }
         var saveStyle = buyBtns ? ' style="flex-basis:100%;"' : "";
@@ -799,7 +800,8 @@
         if (book.price) {
           buyBtn.textContent = "ဝယ်ရန်";
           buyBtn.href = "https://t.me/Nexoramyanmarmm?text=" + encodeURIComponent("စာအုပ် မှာယူလိုပါတယ် — " + book.t + " (" + fmtPrice(book.price) + " ကျပ်)");
-          if (book.sp) { samBtn.href = "sampler.html?page=" + book.sp + "&book=" + encodeURIComponent(book.t); samBtn.hidden = false; }
+          if (book.sf) { samBtn.href = "sampler.html?file=" + book.sf + "&book=" + encodeURIComponent(book.t); samBtn.hidden = false; }
+          else if (book.sp) { samBtn.href = "sampler.html?page=" + book.sp + "&book=" + encodeURIComponent(book.t); samBtn.hidden = false; }
           else { samBtn.hidden = true; }
         } else {
           buyBtn.textContent = "Telegram မှ မှာယူရန်";
