@@ -294,6 +294,20 @@
         background: var(--surface-2); color: var(--ink); font-size: 18px; cursor: pointer; line-height: 1;
       }
       @media (max-width: 480px) { .modal .m-flex { flex-direction: column; } .modal .cover { width: 130px; } }
+      /* ---------- free sample ---------- */
+      .sample { padding: 34px 0 6px; }
+      .sample .card {
+        background: #0d0b08; color: #ece1c3; border: 1px solid var(--line-strong);
+        border-radius: 14px; padding: 30px 32px; box-shadow: var(--shadow);
+        display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center;
+      }
+      .sample .card .s-text { flex: 1 1 420px; }
+      .sample .over { color: #e3c169; letter-spacing: 0.18em; font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+      .sample h2 { color: #e3c169; margin: 0 0 8px; font-size: 26px; }
+      .sample p { margin: 0 0 8px; color: #d8cdae; }
+      .sample .s-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+      .sample .s-note { font-size: 14px; color: #bdb198; }
+      .sample .free-grid { margin-top: 20px; }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .book-card { transition: none; } }
     </style>
   </head>
@@ -302,6 +316,7 @@
       <div class="wrap">
         <a class="brand" href="#top">NEX<em>O</em>RA</a>
         <nav aria-label="အဓိက လမ်းညွှန်">
+          <a href="#free">Free</a>
           <a href="#featured">အထူးရွေးချယ်</a>
           <a href="#shelf">စာအုပ်စင်</a>
           <a href="#treasured">Treasured Books</a>
@@ -331,6 +346,45 @@
     </header>
 
     <main>
+      <!-- Free -->
+      <section class="sample" id="free">
+        <div class="wrap">
+          <div class="sec-head"><h2>အခမဲ့ — Free</h2><span class="rule"></span></div>
+          <p class="sec-sub">အခမဲ့ ဖတ်ရှုနိုင်သည်များ — နမူနာစာအုပ်နှင့် ဆောင်းပါးစီးရီးများ။</p>
+          <div class="card" id="free-sample">
+            <div class="s-text">
+              <p class="over">အခမဲ့နမူနာ · FREE SAMPLE</p>
+              <h2>မြင့်မြင့်တွေး မြင့်မြင့်ကြံ — အခန်း (၁)</h2>
+              <p>ကိုယ့်ကိုယ်ကိုယ် လိမ်နေခြင်း — ဆောင်ပုဒ် ၂၅ ခုလုံးကို အဓိပ္ပာယ်နှင့် ဥပမာတို့နဲ့တကွ အခမဲ့ ဖတ်ရှုနိုင်ပါသည်။ စာအုပ်အပြည့်အစုံ ထွက်ရှိလာတဲ့အခါ Nexora စာအုပ်စင်မှာ ကြေညာပါမည်။</p>
+            </div>
+            <div class="s-actions">
+              <a class="btn btn-gold" href="free-sample-myint-myint-tway-ch1.pdf" download>အခမဲ့နမူနာ PDF ရယူရန်</a>
+              <span class="s-note">PDF · ၁၆ မျက်နှာ · အခမဲ့</span>
+            </div>
+          </div>
+          <div class="series-grid free-grid">
+            <article class="series-card">
+              <h3>Peter Drucker စာအုပ်အကျဉ်းချုပ်များ</h3>
+              <p class="when">အပတ်စဉ် တနင်္လာ–သောကြာ · နံနက် ၁၁:၀၀ · အခမဲ့</p>
+              <p>ခေတ်သစ်စီမံခန့်ခွဲမှုပညာ၏ ဖခင် Peter Drucker ၏ နာမည်ကျော် စာအုပ်များကို မြန်မာလို အကျဉ်းချုပ် အခမဲ့ ဖတ်ရှုနိုင်ပါသည်။</p>
+              <p class="where">တင်ဆက်ရာနေရာ — <a href="https://www.facebook.com/nexoramyanmar" target="_blank" rel="noopener">Facebook Page</a> · <a href="https://t.me/nexora_myanmar" target="_blank" rel="noopener">Telegram Channel</a></p>
+            </article>
+            <article class="series-card">
+              <h3>HBR မဟာဗျူဟာ ဆောင်းပါးများ</h3>
+              <p class="when">တနင်္လာ · ဗုဒ္ဓဟူး · သောကြာ · ည ၁၁:၀၀ · အခမဲ့</p>
+              <p>Harvard Business Review ၏ ကမ္ဘာကျော် မဟာဗျူဟာ ဆောင်းပါးများကို မြန်မာဘာသာ ပြန်ဆို အခမဲ့ ဖတ်ရှုနိုင်ပါသည်။</p>
+              <p class="where">တင်ဆက်ရာနေရာ — <a href="https://www.facebook.com/nexoramyanmar" target="_blank" rel="noopener">Facebook Page</a> · <a href="https://t.me/nexora_myanmar" target="_blank" rel="noopener">Telegram Channel</a></p>
+            </article>
+            <article class="series-card">
+              <h3>Famous Daily Rituals</h3>
+              <p class="when">အပတ်စဉ် တနင်္လာ–သောကြာ · ည ၁၀:၀၀ · အခမဲ့</p>
+              <p>ကမ္ဘာကျော် ပုဂ္ဂိုလ်များ၏ နေ့စဉ် အလေ့အထနှင့် လုပ်ရိုးလုပ်စဉ်များကို လေ့လာတင်ဆက်သော စီးရီး — အခမဲ့ ဖတ်ရှုနိုင်ပါသည်။</p>
+              <p class="where">တင်ဆက်ရာနေရာ — <a href="https://www.facebook.com/nexoramyanmar" target="_blank" rel="noopener">Facebook Page</a> · <a href="https://t.me/nexora_myanmar" target="_blank" rel="noopener">Telegram Channel</a></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- Featured -->
       <section id="featured">
         <div class="wrap">
@@ -461,11 +515,11 @@
           <p class="sec-sub">PDF စာအုပ်များကို အောက်ပါ အဆင့် ၄ ဆင့်ဖြင့် လွယ်ကူစွာ မှာယူနိုင်ပါသည်။</p>
           <div class="steps">
             <div class="step"><span class="num">1</span><h3>ဆက်သွယ်ပါ</h3><p>Telegram Channel (သို့) Nexora Facebook Page မှတစ်ဆင့် လိုချင်သော စာအုပ်ခေါင်းစဉ်ကို ပို့ပါ။</p></div>
-            <div class="step"><span class="num">2</span><h3>ငွေလွှဲပါ</h3><p>KPay (သို့) WavePay ဖြင့် ပေးချေပါ။ အကောင့်အသေးစိတ်ကို ဆက်သွယ်ရာတွင် ပေးပို့ပါမည်။</p></div>
+            <div class="step"><span class="num">2</span><h3>ငွေလွှဲပါ</h3><p>KPay / WavePay / AyaPay — 09777708620 (Zayar Oo)၊ CBPay — 09254834583 (Zayar Oo) ဖြင့် ပေးချေပါ။</p></div>
             <div class="step"><span class="num">3</span><h3>ပြေစာပြပါ</h3><p>ငွေလွှဲပြီးကြောင်း ပြေစာ (screenshot) ကို ပြန်ပို့ပေးပါ။</p></div>
             <div class="step"><span class="num">4</span><h3>PDF ရယူပါ</h3><p>အတည်ပြုပြီးလျှင် စာအုပ် PDF ကို ပို့ပေးပါမည် — ဖုန်း၊ တက်ဘလက်၊ ကွန်ပျူတာ ကြိုက်ရာနှင့် ဖတ်နိုင်ပါသည်။</p></div>
           </div>
-          <p class="pay-note">ငွေပေးချေမှု — <b>KPay</b> နှင့် <b>WavePay</b> လက်ခံပါသည်။</p>
+          <p class="pay-note">ငွေပေးချေမှု — <b>KPay</b> · <b>WavePay</b> · <b>AyaPay</b> 09777708620 · <b>CBPay</b> 09254834583 (အကောင့်အမည် — Zayar Oo)</p>
         </div>
       </section>
 
