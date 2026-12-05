@@ -10,9 +10,11 @@
   body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; font-family: "Noto Sans Myanmar", "Padauk", system-ui, sans-serif; color: #ece1c3; }
   header { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #14100a; border-bottom: 1px solid rgba(216, 186, 106, 0.35); flex: none; }
   header a.back { color: #d8ba6a; text-decoration: none; font-weight: 700; font-size: 16px; white-space: nowrap; }
-  header a.dl { color: #14100a; background: #d8ba6a; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; padding: 6px 12px; border-radius: 6px; }
+  header button.dl { color: #14100a; background: #d8ba6a; border: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 14px; white-space: nowrap; padding: 6px 12px; border-radius: 6px; }
+  header button.dl:disabled { opacity: 0.6; cursor: wait; }
   header .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
   header .t small { color: #b9a06a; }
+  p.hint { margin: 0; padding: 8px 16px; background: #2a2118; color: #e8d9b0; font-size: 14px; text-align: center; flex: none; }
   iframe { flex: 1; width: 100%; border: 0; background: #fff; display: block; }
 </style>
 </head>
@@ -20,22 +22,67 @@
 <header>
   <a class="back" href="index.html#featured">← ပြန်သွားရန်</a>
   <span class="t" id="ttl">Bundle နမူနာ စာမြည်း <small>· Nexora Myanmar</small></span>
-  <a class="dl" id="dl" href="bundle-5-books-sampler.pdf" download>↓ ဒေါင်းလုပ်</a>
+  <button class="dl" id="dl" type="button">↓ ဒေါင်းလုပ်</button>
 </header>
+<p class="hint" id="hint" hidden>iPhone မှာ ဒေါင်းလုပ် နှိပ်ပြီး ပေါ်လာတဲ့ စာရင်းထဲက Save to Files ကို ရွေးပါ — ဖိုင်ရပြီးရင် ဒီစာမျက်နှာမှာပဲ ကျန်နေမယ်။</p>
 <iframe id="pdf" src="bundle-5-books-sampler.pdf" title="Bundle sampler"></iframe>
 <script>
   var q = new URLSearchParams(location.search);
   var page = parseInt(q.get('page') || '1', 10) || 1;
   var book = q.get('book') || '';
   var file = q.get('file') || 'bundle-5-books-sampler.pdf';
-  if (!/^(bundle-5-books-sampler|sample-[a-z0-9-]+)\.pdf$/.test(file)) file = 'bundle-5-books-sampler.pdf';
+  if (!/^(bundle-5-books-sampler|sample-[a-z0-9-]+|free-sample-myint-myint-tway-ch1)\.pdf$/.test(file)) file = 'bundle-5-books-sampler.pdf';
   var isBundle = file === 'bundle-5-books-sampler.pdf';
+  var isFree = file === 'free-sample-myint-myint-tway-ch1.pdf';
   document.getElementById('pdf').src = file + (isBundle ? '#page=' + page : '');
-  document.getElementById('dl').href = file;
-  if (book) {
+  if (isBundle) {
+    document.getElementById('ttl').innerHTML = 'Bundle နမူနာ စာမြည်း <small>· Nexora Myanmar</small>';
+    document.title = 'Bundle နမူနာ စာမြည်း · Nexora Myanmar';
+  } else if (isFree) {
+    document.getElementById('ttl').innerHTML = 'အခမဲ့နမူနာ — မြင့်မြင့်တွေး မြင့်မြင့်ကြံ အခန်း (၁) <small>· Nexora Myanmar</small>';
+    document.title = 'အခမဲ့နမူနာ — မြင့်မြင့်တွေး မြင့်မြင့်ကြံ အခန်း (၁) · Nexora Myanmar';
+  } else if (book) {
     document.getElementById('ttl').innerHTML =
       'နမူနာ စာမြည်း — ' + book.replace(/</g, '&lt;') + ' <small>· Nexora Myanmar</small>';
     document.title = 'နမူနာ စာမြည်း — ' + book + ' · Nexora Myanmar';
+  }
+  // Download without leaving this page: on iPhone the in-app browser has no
+  // tabs and no back after navigating to a raw PDF, so a plain link traps the
+  // user. Instead fetch the file and hand it to the native share sheet
+  // (Save to Files) — the user stays on this page with the back link intact.
+  // On desktop browsers the same file falls back to a normal blob download.
+  document.getElementById('dl').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'ယူနေသည်…';
+    fetch(file).then(function (r) {
+      if (!r.ok) throw new Error('fetch failed');
+      return r.blob();
+    }).then(function (blob) {
+      var f = new File([blob], file, { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        return navigator.share({ files: [f], title: document.title }).catch(function (e) {
+          if (e && e.name === 'AbortError') return; // user dismissed the share sheet
+          throw e;
+        });
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = file;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }).catch(function () {
+      alert('ဒေါင်းလုပ် မအောင်မြင်ပါ — အင်တာနက်စစ်ပြီး ထပ်နှိပ်ကြည့်ပါ။');
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = '↓ ဒေါင်းလုပ်';
+    });
+  });
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    document.getElementById('hint').hidden = false;
   }
 </script>
 </body>
