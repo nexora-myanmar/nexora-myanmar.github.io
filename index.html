@@ -363,7 +363,7 @@
               <p>ကိုယ့်ကိုယ်ကိုယ် လိမ်နေခြင်း — ဆောင်ပုဒ် ၂၅ ခုလုံးကို အဓိပ္ပာယ်နှင့် ဥပမာတို့နဲ့တကွ အခမဲ့ ဖတ်ရှုနိုင်ပါသည်။ စာအုပ်အပြည့်အစုံ ထွက်ရှိလာတဲ့အခါ Nexora စာအုပ်စင်မှာ ကြေညာပါမည်။</p>
             </div>
             <div class="s-actions">
-              <a class="btn btn-gold" href="free-sample-myint-myint-tway-ch1.pdf" download>အခမဲ့နမူနာ PDF ရယူရန်</a>
+              <a class="btn btn-gold" href="free-sample-myint-myint-tway-ch1.pdf" download target="_blank" rel="noopener">အခမဲ့နမူနာ PDF ရယူရန်</a>
               <span class="s-note">PDF · ၁၆ မျက်နှာ · အခမဲ့</span>
             </div>
           </div>
@@ -407,7 +407,7 @@
               <span class="save">12,500 ကျပ် သက်သာမည် · 50% လျှော့</span>
             </div>
             <a class="btn btn-gold" href="https://t.me/Nexoramyanmarmm?text=Bundle%20%E1%80%99%E1%80%BE%E1%80%AC%E1%80%9A%E1%80%B0%E1%80%9C%E1%80%AD%E1%80%AF%E1%80%95%E1%80%AB%E1%80%90%E1%80%9A%E1%80%BA%20%E2%80%94%20%E1%80%85%E1%80%AC%E1%80%A1%E1%80%AF%E1%80%95%E1%80%BA%20%E1%81%85%20%E1%80%A1%E1%80%AF%E1%80%95%E1%80%BA%E1%80%9C%E1%80%AF%E1%80%B6%E1%80%B8%20%2812%2C500%20%E1%80%80%E1%80%BB%E1%80%95%E1%80%BA%29" target="_blank" rel="noopener">Bundle မှာယူရန်</a>
-            <a class="btn btn-ghost" href="bundle-5-books-sampler.pdf" download>နမူနာ ဒေါင်းလုပ်</a>
+            <a class="btn btn-ghost" href="bundle-5-books-sampler.pdf" download target="_blank" rel="noopener">နမူနာ ဒေါင်းလုပ်</a>
           </div>
         </div>
       </section>
@@ -583,7 +583,7 @@
             <p class="m-note" id="modalPrice" style="font-weight:700; color:var(--gold);"></p>
             <div class="m-actions">
               <a class="btn btn-gold" id="modalBuy" href="https://t.me/nexora_myanmar" target="_blank" rel="noopener">Telegram မှ မှာယူရန်</a>
-              <a class="btn btn-ghost" id="modalSampler" href="bundle-5-books-sampler.pdf" download>နမူနာ ဒေါင်းလုပ်</a>
+              <a class="btn btn-ghost" id="modalSampler" href="bundle-5-books-sampler.pdf" download target="_blank" rel="noopener">နမူနာ ဒေါင်းလုပ်</a>
               <button class="mini-btn" id="modalSave" type="button" style="flex:none; padding:6px 18px;">ဖတ်ရန်စာရင်းထဲ ထည့်ရန်</button>
             </div>
           </div>
@@ -720,7 +720,7 @@
         var savedTxt = saved[book.id] ? "✓ စာရင်းထဲတွင် ရှိပြီ" : "+ ဖတ်ရန်စာရင်း";
         var buyBtns = "";
         if (book.price && book.sf) {
-          buyBtns = '<a class="mini-btn mini-link" href="' + book.sf + '" download>နမူနာ ဒေါင်းလုပ်</a>' +
+          buyBtns = '<a class="mini-btn mini-link" href="' + book.sf + '" download target="_blank" rel="noopener">နမူနာ ဒေါင်းလုပ်</a>' +
             '<a class="mini-btn mini-link gold" href="https://t.me/Nexoramyanmarmm?text=' + encodeURIComponent('စာအုပ် မှာယူလိုပါတယ် — ' + book.t + ' (' + fmtPrice(book.price) + ' ကျပ်)') + '" target="_blank" rel="noopener">ဝယ်ရန်</a>';
         }
         var saveStyle = buyBtns ? ' style="flex-basis:100%;"' : "";
