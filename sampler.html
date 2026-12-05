@@ -10,6 +10,7 @@
   body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; font-family: "Noto Sans Myanmar", "Padauk", system-ui, sans-serif; color: #ece1c3; }
   header { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #14100a; border-bottom: 1px solid rgba(216, 186, 106, 0.35); flex: none; }
   header a.back { color: #d8ba6a; text-decoration: none; font-weight: 700; font-size: 16px; white-space: nowrap; }
+  header a.dl { color: #14100a; background: #d8ba6a; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; padding: 6px 12px; border-radius: 6px; }
   header .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
   header .t small { color: #b9a06a; }
   iframe { flex: 1; width: 100%; border: 0; background: #fff; display: block; }
@@ -19,6 +20,7 @@
 <header>
   <a class="back" href="index.html#featured">← ပြန်သွားရန်</a>
   <span class="t" id="ttl">Bundle နမူနာ စာမြည်း <small>· Nexora Myanmar</small></span>
+  <a class="dl" id="dl" href="bundle-5-books-sampler.pdf" download>↓ ဒေါင်းလုပ်</a>
 </header>
 <iframe id="pdf" src="bundle-5-books-sampler.pdf" title="Bundle sampler"></iframe>
 <script>
@@ -29,6 +31,7 @@
   if (!/^(bundle-5-books-sampler|sample-[a-z0-9-]+)\.pdf$/.test(file)) file = 'bundle-5-books-sampler.pdf';
   var isBundle = file === 'bundle-5-books-sampler.pdf';
   document.getElementById('pdf').src = file + (isBundle ? '#page=' + page : '');
+  document.getElementById('dl').href = file;
   if (book) {
     document.getElementById('ttl').innerHTML =
       'နမူနာ စာမြည်း — ' + book.replace(/</g, '&lt;') + ' <small>· Nexora Myanmar</small>';
