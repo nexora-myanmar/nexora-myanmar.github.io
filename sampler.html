@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bundle နမူနာ စာမြည်း — Nexora Myanmar</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b0b0d; }
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; font-family: "Noto Sans Myanmar", "Padauk", system-ui, sans-serif; color: #ece1c3; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #14100a; border-bottom: 1px solid rgba(216, 186, 106, 0.35); flex: none; }
+  header a.back { color: #d8ba6a; text-decoration: none; font-weight: 700; font-size: 16px; white-space: nowrap; }
+  header .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+  header .t small { color: #b9a06a; }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html#featured">← ပြန်သွားရန်</a>
+  <span class="t" id="ttl">Bundle နမူနာ စာမြည်း <small>· Nexora Myanmar</small></span>
+</header>
+<iframe id="pdf" src="bundle-5-books-sampler.pdf" title="Bundle sampler"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var page = parseInt(q.get('page') || '1', 10) || 1;
+  var book = q.get('book') || '';
+  document.getElementById('pdf').src = 'bundle-5-books-sampler.pdf#page=' + page;
+  if (book) {
+    document.getElementById('ttl').innerHTML =
+      'နမူနာ စာမြည်း — ' + book.replace(/</g, '&lt;') + ' <small>· Nexora Myanmar</small>';
+    document.title = 'နမူနာ စာမြည်း — ' + book + ' · Nexora Myanmar';
+  }
+</script>
+</body>
+</html>
