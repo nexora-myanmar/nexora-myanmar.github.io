@@ -1,8 +1,10 @@
-// Nexora bookshelf service worker — v2 (icons replaced with the Nexora hexagon logo, Dec 1, 2026).
+// Nexora bookshelf service worker — v3 (Dec 5, 2026: page fetch bypasses the
+// HTTP cache so new deploys show up on the next visit instead of serving a
+// stale copy; old caches are deleted on activation).
 // Navigation requests (the bookshelf page) are network-first so edits made
 // from the admin page show up promptly; static assets are cache-first so the
 // shelf still opens offline once visited.
-const CACHE = 'nexora-v2';
+const CACHE = 'nexora-v3';
 const CORE = [
   '/',
  '/index.html',
@@ -35,9 +37,11 @@ self.addEventListener('fetch', (event) => {
     url.pathname === '/' || url.pathname.endsWith('index.html') || url.pathname.endsWith('admin.html');
 
   if (isPage) {
-    // Network first, fall back to cache when offline.
+    // Network first, fall back to cache when offline. cache:'no-cache'
+    // forces a revalidation with the server so a fresh deploy is never
+    // hidden behind the HTTP cache.
     event.respondWith(
-      fetch(event.request).then((res) => {
+      fetch(event.request, { cache: 'no-cache' }).then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));
         return res;
