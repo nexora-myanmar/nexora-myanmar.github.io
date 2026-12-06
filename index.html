@@ -219,13 +219,8 @@
       .empty-box { border: 1px dashed var(--line-strong); border-radius: 12px; padding: 34px 20px; text-align: center; color: var(--ink-soft); background: var(--surface); }
       @media (max-width: 520px) { .shelf-grid { gap: 12px; } .shelf-grid .book-card { flex-basis: 164px; } .cover .c-title { font-size: 14.5px; } .cover .c-title.latin-t { font-size: 17px; } }
 
-      /* ---------- treasured books ---------- */
       .t-subhead { font-size: 21px; margin: 30px 0 6px; }
       .t-note { color: var(--ink-soft); margin: 0 0 18px; }
-      .t-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; }
-      .t-cover { width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; border-radius: 4px 8px 8px 4px; display: block; box-shadow: 0 6px 14px rgba(0,0,0,0.28); background: var(--surface-2); }
-      .t-ask { font-size: 14px; color: var(--ink-soft); }
-      @media (max-width: 520px) { .t-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
 
       /* ---------- articles ---------- */
       .series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 26px; }
@@ -331,7 +326,6 @@
           <a href="#free">Free</a>
           <a href="#featured">အထူးရွေးချယ်</a>
           <a href="#shelf">စာအုပ်စင်</a>
-          <a href="#treasured">Treasured Books</a>
           <a href="#articles">ဆောင်းပါးများ</a>
           <a href="#order">မှာယူနည်း</a>
           <a href="#about">စာရေးသူ</a>
@@ -489,51 +483,6 @@
         </div>
       </section>
 
-      <!-- Treasured Books -->
-      <section id="treasured">
-        <div class="wrap">
-          <div class="sec-head"><h2>Treasured Books — စာအုပ်အဟောင်းများ</h2><span class="rule"></span></div>
-          <p class="sec-sub">ရွေးချယ်ထားသော စာအုပ်အဟောင်းများ — ရှားပါးစာအုပ်များ၊ ရှာရခက်သော စာအုပ်များနှင့် စုဆောင်းထားသော စာအုပ်များ။ တစ်အုပ်ချင်းစီသည် ရုပ်ပိုင်းဆိုင်ရာ စာအုပ်အစစ် ဖြစ်ပြီး အခြေအနေနှင့် ဈေးနှုန်းမှာ စာအုပ်အလိုက် ကွာခြားနိုင်ပါသည်။</p>
-          <div class="series-grid">
-            <article class="series-card">
-              <h3>ရှားပါးစာအုပ်များ</h3>
-              <p>ရှာရခက်သော၊ ထုတ်ဝေမှု ရပ်သွားသော၊ စုဆောင်းထားသင့်သော စာအုပ်များကို ဂရုတစိုက် ရွေးချယ် တင်ဆက်ပါသည်။</p>
-              <p class="where">မြန်မာ · အင်္ဂလိပ် — စီးပွားရေး၊ သမိုင်း၊ စာပေ၊ အတွေးအခေါ်</p>
-            </article>
-            <article class="series-card">
-              <h3>ဘယ်လို မှာယူမလဲ</h3>
-              <p>၁။ Telegram (သို့) Facebook ကနေ လိုချင်သော စာအုပ် (သို့) စာအုပ်အမျိုးအစားကို မေးပါ။ ၂။ အခြေအနေနှင့် ဈေးနှုန်းကို ပြန်ပြောပါမည်။ ၃။ KPay / WavePay (သို့) COD ဖြင့် ပေးချေပါ။ ၄။ ရန်ကုန်တွင်း ပို့ဆောင်ပေးပြီး နယ်ဆိုလျှင် ကားဂိတ်ဖြင့် ပို့ပေးပါသည်။</p>
-              <p class="where"><a href="https://t.me/nexora_myanmar" target="_blank" rel="noopener">Telegram Channel</a> · <a href="https://www.facebook.com/nexoramyanmar" target="_blank" rel="noopener">Facebook Page</a></p>
-            </article>
-            <article class="series-card">
-              <h3>နောက်ထပ် စာအုပ်များ လာမည်</h3>
-              <p>ပထမအသုတ် ၁၆ အုပ်ကို အောက်တွင် တင်ပြီးပါပြီ။ နောက်ထပ် စာအုပ်များလည်း ဆက်တင် ပေးပါမည်။</p>
-              <p class="where">စာအုပ်တစ်အုပ်ချင်းစီ တစ်အုပ်တည်းသာ ရှိတတ်ပါသည်</p>
-            </article>
-          </div>
-          <h3 class="t-subhead">ပထမအသုတ် — ၁၆ အုပ်</h3>
-          <p class="t-note">စာအုပ်တစ်အုပ်ချင်းစီ တစ်အုပ်တည်းသာ ရှိပါသည်။ ဈေးနှုန်းကို <a href="https://t.me/nexora_myanmar" target="_blank" rel="noopener">Telegram</a> (သို့) <a href="https://www.facebook.com/nexoramyanmar" target="_blank" rel="noopener">Facebook</a> ကနေ မေးနိုင်ပါသည်။</p>
-          <div class="t-grid">
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-01-be-obsessed-or-be-average.jpg" alt="Be Obsessed or Be Average — Grant Cardone" loading="lazy"><span class="book-meta"><span class="m-title">Be Obsessed or Be Average</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Grant Cardone · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-02-the-10x-rule.jpg" alt="The 10X Rule — Grant Cardone" loading="lazy"><span class="book-meta"><span class="m-title">The 10X Rule</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Grant Cardone · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-03-the-mentor.jpg" alt="The Mentor — Jack Carew" loading="lazy"><span class="book-meta"><span class="m-title">The Mentor</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Jack Carew · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-04-guerrilla-trade-show-selling.jpg" alt="Guerrilla Trade Show Selling — Jay Conrad Levinson" loading="lazy"><span class="book-meta"><span class="m-title">Guerrilla Trade Show Selling</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Jay Conrad Levinson et al. · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-05-trump-never-give-up.jpg" alt="Trump: Never Give Up — Donald J. Trump" loading="lazy"><span class="book-meta"><span class="m-title">Trump: Never Give Up</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Donald J. Trump · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-06-the-real-life-mba.jpg" alt="The Real-Life MBA — Jack and Suzy Welch" loading="lazy"><span class="book-meta"><span class="m-title">The Real-Life MBA</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Jack &amp; Suzy Welch · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-07-sell-or-be-sold.jpg" alt="Sell or Be Sold — Grant Cardone" loading="lazy"><span class="book-meta"><span class="m-title">Sell or Be Sold</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Grant Cardone · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-08-like-a-virgin.jpg" alt="Like a Virgin — Richard Branson" loading="lazy"><span class="book-meta"><span class="m-title">Like a Virgin</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Richard Branson · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-09-screw-it-lets-do-it.jpg" alt="Screw It, Let's Do It — Richard Branson" loading="lazy"><span class="book-meta"><span class="m-title">Screw It, Let&#39;s Do It</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Richard Branson · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-10-the-4-hour-workweek.jpg" alt="The 4-Hour Workweek — Timothy Ferriss" loading="lazy"><span class="book-meta"><span class="m-title">The 4-Hour Workweek</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Timothy Ferriss · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-11-the-transformative-ceo.jpg" alt="The Transformative CEO — Jeffrey J. Fox and Robert Reiss" loading="lazy"><span class="book-meta"><span class="m-title">The Transformative CEO</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Jeffrey J. Fox &amp; Robert Reiss · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-12-trump-think-big.jpg" alt="Trump: Think Big — Donald J. Trump and Bill Zanker" loading="lazy"><span class="book-meta"><span class="m-title">Trump: Think Big</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Donald J. Trump &amp; Bill Zanker · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-13-what-would-drucker-do-now.jpg" alt="What Would Drucker Do Now? — Rick Wartzman" loading="lazy"><span class="book-meta"><span class="m-title">What Would Drucker Do Now?</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Rick Wartzman · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-14-drucker-on-marketing.jpg" alt="Drucker on Marketing — William A. Cohen" loading="lazy"><span class="book-meta"><span class="m-title">Drucker on Marketing</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">William A. Cohen · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-15-trump-the-art-of-the-deal.jpg" alt="Trump: The Art of the Deal — Donald J. Trump with Tony Schwartz" loading="lazy"><span class="book-meta"><span class="m-title">Trump: The Art of the Deal</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Donald J. Trump · ဈေးနှုန်း မေးပါ</span></span></div>
-            <div class="book-card"><img class="t-cover" src="treasured/treasured-16-trump-think-like-a-billionaire.jpg" alt="Trump: Think Like a Billionaire — Donald J. Trump" loading="lazy"><span class="book-meta"><span class="m-title">Trump: Think Like a Billionaire</span><span class="m-row"><span class="tag">English</span><span class="tag">တစ်အုပ်တည်း</span></span><span class="t-ask">Donald J. Trump · ဈေးနှုန်း မေးပါ</span></span></div>
-          </div>
-        </div>
-      </section>
-
       <!-- Order -->
       <section id="order">
         <div class="wrap">
@@ -582,7 +531,6 @@
         <nav aria-label="အောက်ခြေ လမ်းညွှန်">
           <a href="#featured">အထူးရွေးချယ်</a>
           <a href="#shelf">စာအုပ်စင်</a>
-          <a href="#treasured">Treasured Books</a>
           <a href="#articles">ဆောင်းပါးများ</a>
           <a href="#order">မှာယူနည်း</a>
           <a href="admin.html">Admin</a>
