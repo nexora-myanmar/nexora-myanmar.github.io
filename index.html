@@ -208,9 +208,16 @@
       .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
       .chip .n { font-family: "Cormorant Garamond", serif; font-weight: 600; opacity: 0.75; margin-left: 4px; }
       .result-line { color: var(--ink-faint); font-size: 14.5px; margin: 0 0 14px; }
-      .shelf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; }
+      .shelf-grid { display: flex; flex-wrap: nowrap; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+      .shelf-grid::-webkit-scrollbar { height: 8px; }
+      .shelf-grid::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+      .shelf-grid::-webkit-scrollbar-track { background: transparent; }
+      .shelf-grid .book-card { flex: 0 0 208px; scroll-snap-align: start; }
+      .scroll-nav { display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 10px; }
+      .scroll-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--gold); font-size: 20px; line-height: 1; cursor: pointer; font-family: inherit; }
+      .scroll-btn:hover { border-color: var(--gold); }
       .empty-box { border: 1px dashed var(--line-strong); border-radius: 12px; padding: 34px 20px; text-align: center; color: var(--ink-soft); background: var(--surface); }
-      @media (max-width: 520px) { .shelf-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .cover .c-title { font-size: 14.5px; } .cover .c-title.latin-t { font-size: 17px; } }
+      @media (max-width: 520px) { .shelf-grid { gap: 12px; } .shelf-grid .book-card { flex-basis: 164px; } .cover .c-title { font-size: 14.5px; } .cover .c-title.latin-t { font-size: 17px; } }
 
       /* ---------- treasured books ---------- */
       .t-subhead { font-size: 21px; margin: 30px 0 6px; }
@@ -432,6 +439,10 @@
             <div class="chips" id="catChips" role="group" aria-label="အမျိုးအစား စစ်ထုတ်ရန်"></div>
           </div>
           <p class="result-line" id="resultLine" aria-live="polite"></p>
+          <div class="scroll-nav" aria-label="စာအုပ်စင် ရွှေ့ရန်">
+            <button class="scroll-btn" type="button" onclick="scrollRow('shelfGrid', -1)" aria-label="ဘယ်ဘက် ရွှေ့ရန်">‹</button>
+            <button class="scroll-btn" type="button" onclick="scrollRow('shelfGrid', 1)" aria-label="ညာဘက် ရွှေ့ရန်">›</button>
+          </div>
           <div class="shelf-grid" id="shelfGrid"></div>
           <div class="empty-box" id="emptyBox" hidden>
             <p style="margin:0 0 6px; font-weight:700;">ရှာတွေ့ခြင်း မရှိပါ</p>
@@ -440,6 +451,10 @@
           <div class="no-pdf-block" id="noPdfBlock" hidden>
             <h3 class="t-subhead">PDF မရှိသေးသော စာအုပ်များ</h3>
             <p class="t-note">ဤစာအုပ်များမှာ PDF အပြည့်အစုံ မရှိသေးပါ။</p>
+            <div class="scroll-nav" aria-label="စာအုပ်စင် ရွှေ့ရန်">
+              <button class="scroll-btn" type="button" onclick="scrollRow('noPdfGrid', -1)" aria-label="ဘယ်ဘက် ရွှေ့ရန်">‹</button>
+              <button class="scroll-btn" type="button" onclick="scrollRow('noPdfGrid', 1)" aria-label="ညာဘက် ရွှေ့ရန်">›</button>
+            </div>
             <div class="shelf-grid" id="noPdfGrid"></div>
           </div>
         </div>
@@ -753,6 +768,11 @@
         });
         html += '<button class="chip" type="button" data-cat="saved" aria-pressed="' + (activeCat === "saved") + '">ဖတ်ရန်စာရင်း<span class="n" id="savedCount">' + Object.keys(saved).length + '</span></button>';
         document.getElementById("catChips").innerHTML = html;
+      }
+
+      function scrollRow(id, dir) {
+        var el = document.getElementById(id);
+        if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
       }
 
       function renderShelf() {
