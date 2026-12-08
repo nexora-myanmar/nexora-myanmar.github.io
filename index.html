@@ -275,6 +275,7 @@
       footer .f-brand { font-family: "Cormorant Garamond", serif; letter-spacing: 0.22em; font-weight: 700; }
       footer .f-brand em { font-style: normal; color: var(--gold); }
       footer p { margin: 0; color: var(--ink-faint); font-size: 14.5px; }
+      footer .visits { width: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       footer nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
       footer nav a { color: var(--ink-soft); text-decoration: none; padding: 6px 10px; min-height: 36px; display: inline-flex; align-items: center; }
       footer nav a:hover { color: var(--gold); }
@@ -519,6 +520,7 @@
       <div class="wrap">
         <span class="f-brand">NEX<em>O</em>RA</span>
         <p>© 2026 Nexora Myanmar · စာအုပ်စင်</p>
+        <p class="visits">👁 လာရောက်ကြည့်ရှုသူ <span id="visit-count"></span></p>
         <nav aria-label="အောက်ခြေ လမ်းညွှန်">
           <a href="#featured">အထူးရွေးချယ်</a>
           <a href="#shelf">စာအုပ်စင်</a>
@@ -855,6 +857,17 @@
           navigator.serviceWorker.register('/sw.js').catch(function (e) { console.warn('SW registration failed:', e); });
         });
       }
+    </script>
+    <!-- GoatCounter visit tracking + footer visit count (account: nexora-myanmar). -->
+    <script data-goatcounter="https://nexora-myanmar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script>
+      // Show the total visit count in the footer once count.js has loaded.
+      var gcT = setInterval(function () {
+        if (window.goatcounter && window.goatcounter.visit_count) {
+          clearInterval(gcT);
+          window.goatcounter.visit_count({ append: '#visit-count', no_branding: true, style: 'color:#d4af37' });
+        }
+      }, 100);
     </script>
   </body>
 </html>
