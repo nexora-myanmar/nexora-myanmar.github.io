@@ -442,15 +442,6 @@
             <p style="margin:0 0 6px; font-weight:700;">ရှာတွေ့ခြင်း မရှိပါ</p>
             <p style="margin:0;">စာလုံးပေါင်း ပြန်စစ်ပြီး နောက်တစ်ကြိမ် ရှာကြည့်ပါ — သို့မဟုတ် အမျိုးအစား ပြန်ရွေးကြည့်ပါ။</p>
           </div>
-          <div class="no-pdf-block" id="noPdfBlock" hidden>
-            <h3 class="t-subhead">PDF မရှိသေးသော စာအုပ်များ</h3>
-            <p class="t-note">ဤစာအုပ်များမှာ PDF အပြည့်အစုံ မရှိသေးပါ။</p>
-            <div class="scroll-nav" aria-label="စာအုပ်စင် ရွှေ့ရန်">
-              <button class="scroll-btn" type="button" onclick="scrollRow('noPdfGrid', -1)" aria-label="ဘယ်ဘက် ရွှေ့ရန်">‹</button>
-              <button class="scroll-btn" type="button" onclick="scrollRow('noPdfGrid', 1)" aria-label="ညာဘက် ရွှေ့ရန်">›</button>
-            </div>
-            <div class="shelf-grid" id="noPdfGrid"></div>
-          </div>
         </div>
       </section>
 
@@ -735,11 +726,8 @@
         });
         if (sort === "az") list = list.slice().sort(function (a, b) { return a.t.localeCompare(b.t); });
         if (sort === "cat") list = list.slice().sort(function (a, b) { return a.c.localeCompare(b.c) || a.t.localeCompare(b.t); });
-        var withPdf = list.filter(function (b) { return !!b.price; });
-        var noPdf = list.filter(function (b) { return !b.price; });
-        document.getElementById("shelfGrid").innerHTML = withPdf.map(cardHTML).join("");
-        document.getElementById("noPdfGrid").innerHTML = noPdf.map(cardHTML).join("");
-        document.getElementById("noPdfBlock").hidden = noPdf.length === 0;
+        list = list.filter(function (b) { return !!b.price; });
+        document.getElementById("shelfGrid").innerHTML = list.map(cardHTML).join("");
         document.getElementById("emptyBox").hidden = list.length > 0;
         document.getElementById("resultLine").textContent =
           list.length + " အုပ် ပြသထားသည်" + (activeCat === "saved" ? " · ဖတ်ရန်စာရင်းသည် ဤစာမျက်နှာ ဖွင့်ထားစဉ်အတွင်းသာ သိမ်းထားပါသည်" : "");
