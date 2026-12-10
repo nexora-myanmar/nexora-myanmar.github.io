@@ -89,6 +89,33 @@
       }
       .topnav nav a:hover { color: var(--gold); background: var(--surface-2); }
 
+      /* ---------- today special (fixed square, top-right) ---------- */
+      .today-special {
+        position: fixed; top: 64px; right: 14px; z-index: 45;
+        width: 150px; height: 150px; display: block; overflow: hidden;
+        background: #0d0b08; border: 1px solid var(--gold); border-radius: 12px;
+        box-shadow: var(--shadow); text-decoration: none;
+      }
+      .today-special .ts-label {
+        display: block; background: var(--gold); color: #14100a;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-align: center;
+        padding: 3px 2px; line-height: 1.3;
+      }
+      .today-special .ts-img { display: block; width: 100%; height: calc(100% - 21px); object-fit: cover; }
+      .today-special .ts-title {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+        color: #f3e7c8; font-size: 11px; line-height: 1.35; padding: 14px 7px 5px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .today-special:hover { border-color: #e3c169; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+      @media (max-width: 640px) {
+        .today-special { top: 58px; right: 10px; width: 112px; height: 112px; border-radius: 10px; }
+        .today-special .ts-label { font-size: 9px; padding: 2px 1px; }
+        .today-special .ts-img { height: calc(100% - 17px); }
+        .today-special .ts-title { font-size: 10px; padding: 10px 5px 4px; }
+      }
+
       /* ---------- hero ---------- */
       .hero {
         position: relative; color: #f3ead2; isolation: isolate;
@@ -337,6 +364,13 @@
         </nav>
       </div>
     </div>
+
+    <!-- Today Special: one book a day, rotates through the sellable books; click goes to the Telegram order link. Filled in by renderTodaySpecial(). -->
+    <a class="today-special" id="todaySpecial" href="https://t.me/Nexoramyanmarmm" target="_blank" rel="noopener" hidden aria-label="Today Special — ယနေ့ အထူးစာအုပ် မှာယူရန်">
+      <span class="ts-label">★ TODAY SPECIAL</span>
+      <img class="ts-img" id="todaySpecialImg" src="" alt="">
+      <span class="ts-title" id="todaySpecialTitle"></span>
+    </a>
 
     <header class="hero" id="top">
       <div class="wrap">
@@ -855,6 +889,22 @@
         if (currentBook && currentBook.id === id) syncModalSave();
       }
 
+      /* ---------- today special: one sellable book per day ---------- */
+      function renderTodaySpecial() {
+        var pool = BOOKS.filter(function (b) { return b.price && b.img; });
+        var el = document.getElementById("todaySpecial");
+        if (!pool.length || !el) return;
+        var d = new Date(); d.setHours(0, 0, 0, 0);
+        var dayNum = Math.floor(d.getTime() / 86400000);
+        var book = pool[dayNum % pool.length];
+        el.href = "https://t.me/Nexoramyanmarmm?text=" + encodeURIComponent("စာအုပ် မှာယူလိုပါတယ် — " + book.t + " (" + fmtPrice(book.price) + " ကျပ်)");
+        var img = document.getElementById("todaySpecialImg");
+        img.src = book.img;
+        img.alt = book.t + " cover";
+        document.getElementById("todaySpecialTitle").textContent = book.t + " — " + fmtPrice(book.price) + " ကျပ်";
+        el.hidden = false;
+      }
+
       /* ---------- events (delegation) ---------- */
       document.addEventListener("click", function (e) {
         var saveBtn = e.target.closest("[data-save]");
@@ -877,6 +927,7 @@
       renderChips();
       renderShelf();
       renderArticles();
+      renderTodaySpecial();
     </script>
     <script>
       // Register the service worker so the bookshelf can be installed as an app (PWA).
