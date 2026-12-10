@@ -96,18 +96,17 @@
         background: #0d0b08; border: 1px solid var(--gold); border-radius: 14px;
         box-shadow: var(--shadow);
       }
-      .today-special a { display: block; width: 100%; height: 100%; text-decoration: none; }
+      .today-special a { display: flex; flex-direction: column; width: 100%; height: 100%; text-decoration: none; }
       .today-special .ts-label {
         display: block; background: var(--gold); color: #14100a;
         font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-align: center;
-        padding: 8px 4px; line-height: 1.3;
+        padding: 8px 4px; line-height: 1.3; flex: none;
       }
-      .today-special .ts-img { display: block; width: 100%; height: calc(100% - 46px); object-fit: cover; }
+      .today-special .ts-img { display: block; width: 100%; flex: 1 1 auto; min-height: 0; object-fit: contain; background: #0d0b08; }
       .today-special .ts-title {
-        position: absolute; left: 0; right: 0; bottom: 0;
-        background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
-        color: #f3e7c8; font-size: 20px; line-height: 1.35; padding: 30px 14px 12px;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        flex: none; background: #0d0b08;
+        color: #f3e7c8; font-size: 19px; line-height: 1.35; text-align: center; padding: 10px 14px 12px;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
       .today-special .ts-close {
         position: absolute; top: 6px; right: 6px; z-index: 2;
@@ -119,8 +118,7 @@
       @media (max-width: 640px) {
         .today-special { top: 58px; right: 10px; width: min(336px, 88vw); height: min(336px, 88vw); border-radius: 10px; }
         .today-special .ts-label { font-size: 15px; padding: 4px 2px; }
-        .today-special .ts-img { height: calc(100% - 30px); }
-        .today-special .ts-title { font-size: 15px; padding: 22px 10px 8px; }
+        .today-special .ts-title { font-size: 15px; padding: 8px 10px 10px; }
         .today-special .ts-close { width: 28px; height: 28px; font-size: 16px; }
       }
 
