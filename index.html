@@ -967,5 +967,237 @@
         }
       }, 100);
     </script>
+<!--
+  ============================================================
+  Nexora chatbox — paste this whole block into index.html
+  just before </body> (after the GoatCounter scripts).
+
+  1. Replace NEXORA_CHAT_WORKER_URL below with your real Worker URL,
+     e.g. "https://nexora-chat.<your-subdomain>.workers.dev"
+     (no trailing slash). Nothing else in this file needs changing.
+  2. Do NOT paste any bot token here — the token lives only in the
+     Cloudflare Worker secret, never in the website code.
+  3. The widget reuses the site's own CSS variables (--gold, --surface,
+     --ink, --line …), so it follows the site's light/dark theme.
+  ============================================================
+-->
+<style>
+  .nx-chat-btn {
+    position: fixed; right: 18px; bottom: 18px; z-index: 70;
+    width: 58px; height: 58px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--gold);
+    background: linear-gradient(180deg, #d9b45c, #b28c2e);
+    color: #221a05; box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .nx-chat-btn:hover { filter: brightness(1.08); }
+  .nx-chat-btn svg { width: 28px; height: 28px; }
+  .nx-chat-badge {
+    position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px;
+    border-radius: 999px; background: var(--crimson); color: #fff;
+    font-size: 12px; font-weight: 700; line-height: 22px; text-align: center;
+    padding: 0 6px; display: none;
+  }
+  .nx-chat-badge.show { display: block; }
+  .nx-chat-panel {
+    position: fixed; right: 18px; bottom: 86px; z-index: 70;
+    width: min(360px, calc(100vw - 32px));
+    height: min(520px, calc(100dvh - 120px));
+    display: none; flex-direction: column; overflow: hidden;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--gold); border-radius: 14px; box-shadow: var(--shadow);
+    font-family: "Padauk", "Noto Serif Myanmar", sans-serif;
+  }
+  .nx-chat-panel.open { display: flex; }
+  .nx-chat-head {
+    flex: none; background: #0d0b08; color: #f3e7c8;
+    padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .nx-chat-head .nx-dot { width: 9px; height: 9px; border-radius: 50%; background: #7fc97f; flex: none; }
+  .nx-chat-head .nx-title { font-family: "Noto Serif Myanmar", serif; font-weight: 700; font-size: 16px; line-height: 1.3; }
+  .nx-chat-head .nx-sub { font-size: 12.5px; color: #c9b98d; line-height: 1.3; }
+  .nx-chat-head .nx-x {
+    margin-left: auto; flex: none; width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(220, 192, 120, 0.55); background: transparent;
+    color: #e3c169; font-size: 16px; line-height: 1; cursor: pointer; padding: 0;
+  }
+  .nx-chat-log { flex: 1 1 auto; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .nx-msg { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 15.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  .nx-msg.in { align-self: flex-end; background: linear-gradient(180deg, #d9b45c, #c9a24b); color: #221a05; border-bottom-right-radius: 4px; }
+  .nx-msg.out { align-self: flex-start; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .nx-msg.sys { align-self: center; background: transparent; color: var(--ink-faint); font-size: 13px; text-align: center; max-width: 100%; padding: 2px 6px; }
+  .nx-chat-foot { flex: none; border-top: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
+  .nx-chat-name {
+    width: 100%; border: 1px solid var(--line-strong); border-radius: 8px;
+    background: var(--surface-2); color: var(--ink); font-family: inherit;
+    font-size: 14.5px; padding: 7px 10px; min-height: 38px;
+  }
+  .nx-chat-row { display: flex; gap: 8px; align-items: flex-end; }
+  .nx-chat-input {
+    flex: 1; border: 1px solid var(--line-strong); border-radius: 8px;
+    background: var(--surface-2); color: var(--ink); font-family: inherit;
+    font-size: 15.5px; padding: 9px 10px; min-height: 44px; max-height: 120px; resize: none; line-height: 1.5;
+  }
+  .nx-chat-send {
+    flex: none; min-height: 44px; padding: 6px 16px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #8a6a1d; font-family: inherit; font-size: 15px; font-weight: 700;
+    background: linear-gradient(180deg, #d9b45c, #b28c2e); color: #221a05;
+  }
+  .nx-chat-send:disabled { opacity: 0.55; cursor: default; }
+  .nx-chat-alt { font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+  .nx-chat-alt a { color: var(--gold); }
+</style>
+
+<button class="nx-chat-btn" id="nxChatBtn" type="button" aria-label="Nexora နှင့် စကားပြောရန်">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span class="nx-chat-badge" id="nxChatBadge">0</span>
+</button>
+
+<div class="nx-chat-panel" id="nxChatPanel" role="dialog" aria-label="Nexora စကားဝိုင်း">
+  <div class="nx-chat-head">
+    <span class="nx-dot" aria-hidden="true"></span>
+    <div>
+      <div class="nx-title">Nexora Myanmar</div>
+      <div class="nx-sub">စာအုပ်အကြောင်း မေးနိုင်ပါတယ် — Telegram မှ ပြန်ဖြေပါမယ်</div>
+    </div>
+    <button class="nx-x" id="nxChatClose" type="button" aria-label="ပိတ်ရန်">✕</button>
+  </div>
+  <div class="nx-chat-log" id="nxChatLog"></div>
+  <div class="nx-chat-foot">
+    <input class="nx-chat-name" id="nxChatName" type="text" maxlength="60" placeholder="နာမည် (မလိုအပ်ပါ)" autocomplete="off" />
+    <div class="nx-chat-row">
+      <textarea class="nx-chat-input" id="nxChatInput" rows="1" maxlength="1000" placeholder="စာရိုက်ပါ…" aria-label="စာရိုက်ပါ"></textarea>
+      <button class="nx-chat-send" id="nxChatSend" type="button">ပို့ရန်</button>
+    </div>
+    <div class="nx-chat-alt">စာများ Telegram သို့ ပို့ပါသည် · အရေးကြီးရင် <a href="https://t.me/Nexoramyanmarmm" target="_blank" rel="noopener">Telegram app မှ တိုက်ရိုက်ပြောပါ</a></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var WORKER_URL = "https://nexora-chat.zayaroct33.workers.dev"; // <-- CHANGE THIS
+  var POLL_OPEN_MS = 5000;    // poll every 5s while the panel is open
+  var POLL_CLOSED_MS = 20000; // poll every 20s while closed (for the reply badge)
+  var WELCOME = "မင်္ဂလာပါ။ Nexora စာအုပ်စင်မှ ကြိုဆိုပါတယ်။\nစာအုပ်မှာယူရန်၊ ဈေးနှုန်း သို့မဟုတ် နမူနာဖတ်ရန် မေးနိုင်ပါတယ် — Telegram မှ ပြန်ဖြေပါမယ်။";
+
+  var btn = document.getElementById("nxChatBtn");
+  var badge = document.getElementById("nxChatBadge");
+  var panel = document.getElementById("nxChatPanel");
+  var log = document.getElementById("nxChatLog");
+  var nameInput = document.getElementById("nxChatName");
+  var input = document.getElementById("nxChatInput");
+  var sendBtn = document.getElementById("nxChatSend");
+
+  var visitorId = localStorage.getItem("nexora_chat_vid");
+  if (!visitorId) {
+    visitorId = "v_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem("nexora_chat_vid", visitorId);
+  }
+  var savedName = localStorage.getItem("nexora_chat_name") || "";
+  if (savedName) { nameInput.value = savedName; nameInput.style.display = "none"; }
+
+  var lastId = 0;        // highest message id seen
+  var lastSeenId = 0;    // highest id seen while the panel was open
+  var unreadCount = 0;   // Nexora replies arrived while the panel was closed
+  var welcomed = false;
+  var timer = null;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function addMsg(direction, text) {
+    log.appendChild(el("div", "nx-msg " + direction, text));
+    log.scrollTop = log.scrollHeight;
+  }
+  function addSys(text) {
+    log.appendChild(el("div", "nx-msg sys", text));
+    log.scrollTop = log.scrollHeight;
+  }
+  function poll() {
+    fetch(WORKER_URL + "/chat/poll?visitorId=" + encodeURIComponent(visitorId) + "&after=" + lastId)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data.ok || !data.messages) return;
+        data.messages.forEach(function (m) {
+          lastId = Math.max(lastId, m.id);
+          addMsg(m.direction, m.text);
+          if (m.direction === "out" && m.id > lastSeenId) unreadCount++;
+        });
+        if (panel.classList.contains("open")) {
+          lastSeenId = lastId;
+          unreadCount = 0;
+          badge.classList.remove("show");
+        } else if (unreadCount > 0) {
+          badge.textContent = unreadCount > 9 ? "9+" : unreadCount;
+          badge.classList.add("show");
+        }
+      })
+      .catch(function () { /* offline — next poll retries; no error popup */ });
+  }
+
+  function armTimer() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(poll, panel.classList.contains("open") ? POLL_OPEN_MS : POLL_CLOSED_MS);
+  }
+
+  function openPanel() {
+    panel.classList.add("open");
+    if (!welcomed) { addMsg("out", WELCOME); welcomed = true; }
+    lastSeenId = lastId;
+    unreadCount = 0;
+    badge.classList.remove("show");
+    poll();
+    armTimer();
+    input.focus();
+  }
+  function closePanel() {
+    panel.classList.remove("open");
+    armTimer();
+  }
+
+  function send() {
+    var text = input.value.trim();
+    if (!text) return;
+    var name = nameInput.value.trim();
+    if (name) localStorage.setItem("nexora_chat_name", name);
+    input.value = "";
+    sendBtn.disabled = true;
+    addMsg("in", text);
+    fetch(WORKER_URL + "/chat/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorId: visitorId, name: name, text: text, page: location.href })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        sendBtn.disabled = false;
+        if (!data.ok) {
+          if (data.error === "rate_limited") addSys("ခဏစောင့်ပြီး ပြန်ပို့ပေးပါ။");
+          else addSys("ပို့မရသေးပါ — Telegram app မှ တိုက်ရိုက်ပြောနိုင်ပါတယ်။");
+        }
+      })
+      .catch(function () {
+        sendBtn.disabled = false;
+        addSys("အင်တာနက် မရသေးပါ — ပြန်စမ်းပေးပါ။");
+      });
+  }
+
+  btn.addEventListener("click", function () {
+    if (panel.classList.contains("open")) closePanel(); else openPanel();
+  });
+  document.getElementById("nxChatClose").addEventListener("click", closePanel);
+  sendBtn.addEventListener("click", send);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+
+  armTimer();
+  poll(); // first check on page load, so the badge can show earlier replies
+})();
+</script>
   </body>
 </html>
