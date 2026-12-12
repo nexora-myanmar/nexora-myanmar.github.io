@@ -1117,13 +1117,22 @@
     log.appendChild(el("div", "nx-msg sys", text));
     log.scrollTop = log.scrollHeight;
   }
+  var seenIds = {};      // message ids already rendered (dedupe)
+  var polling = false;   // one poll at a time — overlapping polls duplicated messages
+  var pollAgain = false; // a poll was requested while one was in flight
   function poll() {
+    if (polling) { pollAgain = true; return; }
+    polling = true;
     fetch(WORKER_URL + "/chat/poll?visitorId=" + encodeURIComponent(visitorId) + "&after=" + lastId)
       .then(function (r) { return r.json(); })
       .then(function (data) {
+        polling = false;
+        if (pollAgain) { pollAgain = false; poll(); }
         if (!data.ok || !data.messages) return;
         data.messages.forEach(function (m) {
           lastId = Math.max(lastId, m.id);
+          if (seenIds[m.id]) return; // already on screen — never render twice
+          seenIds[m.id] = true;
           addMsg(m.direction, m.text);
           if (m.direction === "out" && m.id > lastSeenId) unreadCount++;
         });
@@ -1136,7 +1145,7 @@
           badge.classList.add("show");
         }
       })
-      .catch(function () { /* offline — next poll retries; no error popup */ });
+      .catch(function () { polling = false; /* offline — next poll retries; no error popup */ });
   }
 
   function armTimer() {
@@ -1166,7 +1175,9 @@
     if (name) localStorage.setItem("nexora_chat_name", name);
     input.value = "";
     sendBtn.disabled = true;
-    addMsg("in", text);
+    // No optimistic render: the message is stored server-side and the
+    // immediate poll below renders the single server copy. (Rendering it
+    // here too made every sent message appear twice.)
     fetch(WORKER_URL + "/chat/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1175,13 +1186,14 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         sendBtn.disabled = false;
-        if (!data.ok) {
-          if (data.error === "rate_limited") addSys("ခဏစောင့်ပြီး ပြန်ပို့ပေးပါ။");
-          else addSys("ပို့မရသေးပါ — Telegram app မှ တိုက်ရိုက်ပြောနိုင်ပါတယ်။");
-        }
+        if (data.ok) { poll(); return; }
+        input.value = text; // give the text back so it is not lost
+        if (data.error === "rate_limited") addSys("ခဏစောင့်ပြီး ပြန်ပို့ပေးပါ။");
+        else addSys("ပို့မရသေးပါ — Telegram app မှ တိုက်ရိုက်ပြောနိုင်ပါတယ်။");
       })
       .catch(function () {
         sendBtn.disabled = false;
+        input.value = text;
         addSys("အင်တာနက် မရသေးပါ — ပြန်စမ်းပေးပါ။");
       });
   }
