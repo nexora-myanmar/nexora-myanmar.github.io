@@ -717,7 +717,7 @@
          သင်မသိသောဘုရားသခင် listing are shown once only. */
       var BOOKS = [
         { t: "နေ့စဉ် ဒရပ်ကာ Comic — ပုံပြစာအုပ် (Daily Drucker Comic)", c: "trans", l: "MY", price: 5000, feat: true, img: "covers/cover-daily-drucker-comic.jpg", sf: "sample-daily-drucker-comic.pdf", note: "Peter F. Drucker ၏ နေ့စဉ်သင်ခန်းစာများကို ပုံပြဇာတ်လမ်းပုံစံဖြင့် — ဇန်နဝါရီ ၁ မှ ဒီဇင်ဘာ ၁၇ အထိ အပိုင်း ၃၂၂ ပိုင်း၊ စာမျက်နှာ ၃၃၅ မျက်နှာ၊ မြန်မာဘာသာပြန် အဒိမြမိုရ်" },
-        { t: "၂၀၂၇ ဒိုင်ယာရီ (2027 Diary)", c: "mind", l: "MY", price: 900, feat: true, img: "covers/cover-2027-diary.jpg", sf: "sample-2027-diary.pdf", note: "တစ်ရက်လျှင် တစ်မျက်နှာ — English နှင့် မြန်မာပြက္ခဒိန် နှစ်မျိုးစလုံး၊ လပြည့်/လကွယ်/ဥပုသ်နေ့ မှတ်သားထား၊ Year Goals စာမျက်နှာပါ၊ စာမျက်နှာ ၃၈၇ မျက်နှာ၊ print ထုတ်သုံးနိုင်သည်" },
+        { t: "၂၀၂၇ ဒိုင်ယာရီ (2027 Diary) — အခမဲ့", c: "mind", l: "MY", price: 0, free: true, feat: true, img: "covers/cover-2027-diary.jpg", sf: "2027-diary-free.pdf", note: "တစ်ရက်လျှင် တစ်မျက်နှာ — English နှင့် မြန်မာပြက္ခဒိန် နှစ်မျိုးစလုံး၊ လပြည့်/လကွယ်/ဥပုသ်နေ့ မှတ်သားထား၊ Year Goals စာမျက်နှာပါ၊ စာမျက်နှာ ၃၈၇ မျက်နှာ၊ print ထုတ်သုံးနိုင်သည် — အခမဲ့ download ယူနိုင်ပါတယ်" },
         { t: "Visual MBA (ပုံများဖြင့် စီးပွားရေးစီမံခန့်ခွဲမှု)", c: "trans", l: "MY", price: 900, feat: true, img: "covers/cover-visual-mba.jpg", sf: "sample-visual-mba.pdf", note: "မဟာဗျူဟာ၊ ဈေးကွက်၊ ဘဏ္ဍာရေး၊ လုပ်ငန်းလည်ပတ်မှု၊ ခေါင်းဆောင်မှု၊ စွန့်ဦးတီထွင်မှု၊ စီးပွားရေးပညာ၊ ဆုံးဖြတ်ချက်၊ ညှိနှိုင်းမှုနှင့် အချက်အလက် — အခန်း ၁၀ ခန်း၊ အကြောင်းအရာ ၆၀ ခု၊ စာမျက်နှာ ၁၃၉ မျက်နှာ၊ အဒိမြမိုရ်" },
         { t: "အောင်မြင်ရေးစာအုပ် ၃၀၄ အုပ် အကျဉ်းချုပ် — အတွဲ ၁၀ တွဲ Bundle", c: "coll", l: "MY", price: 5000, feat: true, img: "covers/cover-success-series-304.jpg", sf: "sample-success-series-304.pdf", note: "အတွဲ (၁) + မာတိကာအပြည့် အခမဲ့နမူနာ PDF ဖတ်နိုင်ပါတယ်။ ကျန် ၉ တွဲကို Bundle ၅,၀၀၀ ကျပ်ဖြင့် မှာယူနိုင်ပါတယ်။ အောင်မြင်ရေးစာအုပ် ၃၀၄ အုပ် အကျဉ်းချုပ်၊ စုစည်းသူ အဒိမြမိုရ်" },
         { t: "သမိုင်းဝင် ပုဂ္ဂိုလ်များ၏ နေ့စဉ်အလေ့အကျင့်များ — အတွဲ ၅ တွဲ Bundle", c: "coll", l: "MY", price: 5000, feat: true, img: "covers/cover-historical-rituals.jpg", sf: "sample-historical-rituals.pdf", note: "အတွဲ (၁) + မာတိကာအပြည့် အခမဲ့နမူနာ PDF ဖတ်နိုင်ပါတယ်။ ကျန် ၄ တွဲကို Bundle ၅,၀၀၀ ကျပ်ဖြင့် မှာယူနိုင်ပါတယ်။ သမိုင်းဝင် ပုဂ္ဂိုလ် ၁၄၃ ဦး၏ နေ့စဉ်အလေ့အကျင့်များ၊ စုစည်းသူ အဒိမြမိုရ်" },
@@ -880,12 +880,14 @@
 
       function cardHTML(book) {
         var cat = CATS[book.c];
-        var price = book.price ? '<span class="price">' + fmtPrice(book.price) + ' <small>ကျပ်</small></span>' : "";
+        var price = book.free ? '<span class="price">အခမဲ့</span>' : (book.price ? '<span class="price">' + fmtPrice(book.price) + ' <small>ကျပ်</small></span>' : "");
         var soonTag = book.soon ? '<span class="tag" style="border-color:var(--crimson); color:var(--crimson); font-weight:700;">မကြာမီ</span>' : "";
         var savedCls = saved[book.id] ? " saved" : "";
         var savedTxt = saved[book.id] ? "✓ စာရင်းထဲတွင် ရှိပြီ" : "+ ဖတ်ရန်စာရင်း";
         var buyBtns = "";
-        if (book.price && book.sf) {
+        if (book.free && book.sf) {
+          buyBtns = '<a class="mini-btn mini-link gold" href="' + book.sf + '" download>အခမဲ့ Download</a>';
+        } else if (book.price && book.sf) {
           buyBtns = '<a class="mini-btn mini-link" href="sampler.html?file=' + book.sf + '&book=' + encodeURIComponent(book.t) + '">နမူနာ စာမြည်း</a>' +
             '<a class="mini-btn mini-link gold" href="https://t.me/Nexoramyanmarmm?text=' + encodeURIComponent('စာအုပ် မှာယူလိုပါတယ် — ' + book.t + ' (' + fmtPrice(book.price) + ' ကျပ်)') + '" target="_blank" rel="noopener">ဝယ်ရန်</a>';
         }
@@ -932,7 +934,7 @@
         });
         if (sort === "az") list = list.slice().sort(function (a, b) { return a.t.localeCompare(b.t); });
         if (sort === "cat") list = list.slice().sort(function (a, b) { return a.c.localeCompare(b.c) || a.t.localeCompare(b.t); });
-        list = list.filter(function (b) { return !!b.price; });
+        list = list.filter(function (b) { return !!b.price || b.free; });
         document.getElementById("shelfGrid").innerHTML = list.map(cardHTML).join("");
         document.getElementById("emptyBox").hidden = list.length > 0;
         document.getElementById("resultLine").textContent =
@@ -961,14 +963,18 @@
         document.getElementById("modalCover").innerHTML = coverHTML(book, book.id);
         document.getElementById("modalTitle").textContent = book.t;
         document.getElementById("modalTags").innerHTML =
-          '<span class="tag">' + CATS[book.c].label + '</span><span class="tag lang">' + (book.l === "MY" ? "မြန်မာဘာသာ" : "English") + '</span>' + (book.price ? '<span class="tag">PDF</span>' : "");
+          '<span class="tag">' + CATS[book.c].label + '</span><span class="tag lang">' + (book.l === "MY" ? "မြန်မာဘာသာ" : "English") + '</span>' + ((book.price || book.free) ? '<span class="tag">PDF</span>' : "");
         document.getElementById("modalNote").textContent =
           book.note || "အသေးစိတ် အချက်အလက်နှင့် မာတိကာကို Telegram Channel တွင် မေးမြန်းနိုင်ပါသည်။";
         document.getElementById("modalPrice").textContent =
-          book.price ? "ဈေးနှုန်း — " + fmtPrice(book.price) + " ကျပ်" : (book.soon ? "မကြာမီ ရရှိပါမည်" : "");
+          book.free ? "ဈေးနှုန်း — အခမဲ့" : (book.price ? "ဈေးနှုန်း — " + fmtPrice(book.price) + " ကျပ်" : (book.soon ? "မကြာမီ ရရှိပါမည်" : ""));
         var buyBtn = document.getElementById("modalBuy");
         var samBtn = document.getElementById("modalSampler");
-        if (book.price) {
+        if (book.free) {
+          buyBtn.textContent = "အခမဲ့ Download";
+          buyBtn.href = book.sf;
+          samBtn.hidden = true;
+        } else if (book.price) {
           buyBtn.textContent = "ဝယ်ရန်";
           buyBtn.href = "https://t.me/Nexoramyanmarmm?text=" + encodeURIComponent("စာအုပ် မှာယူလိုပါတယ် — " + book.t + " (" + fmtPrice(book.price) + " ကျပ်)");
           if (book.sf) { samBtn.href = "sampler.html?file=" + book.sf + "&book=" + encodeURIComponent(book.t); samBtn.hidden = false; }
