@@ -46,6 +46,31 @@
       'နမူနာ စာမြည်း — ' + book.replace(/</g, '&lt;') + ' <small>· Nexora Myanmar</small>';
     document.title = 'နမူနာ စာမြည်း — ' + book + ' · Nexora Myanmar';
   }
+  // GoatCounter download tracking, one event per book. The event path is
+  // derived from the validated sample filename, e.g. a download of
+  // sample-rick-and-morty.pdf is counted as the event
+  // "download/sample-rick-and-morty" in GoatCounter (account nexora-myanmar,
+  // same as index.html). no_session makes every download count, including
+  // repeat downloads in the same session. count.js loads async, so retry
+  // briefly if it has not arrived yet when the download finishes; give up
+  // silently after ~5s (tracking must never break the download).
+  var sampleSlug = file.replace(/\.pdf$/, '');
+  function trackDownload() {
+    var tries = 0;
+    var t = setInterval(function () {
+      if (window.goatcounter && window.goatcounter.count) {
+        clearInterval(t);
+        window.goatcounter.count({
+          path: 'download/' + sampleSlug,
+          title: 'Download: ' + (book || file),
+          event: true,
+          no_session: true
+        });
+      } else if (++tries >= 50) {
+        clearInterval(t);
+      }
+    }, 100);
+  }
   // Download without leaving this page: on iPhone the in-app browser has no
   // tabs and no back after navigating to a raw PDF, so a plain link traps the
   // user. Instead fetch the file and hand it to the native share sheet
@@ -61,8 +86,10 @@
     }).then(function (blob) {
       var f = new File([blob], file, { type: 'application/pdf' });
       if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        return navigator.share({ files: [f], title: document.title }).catch(function (e) {
-          if (e && e.name === 'AbortError') return; // user dismissed the share sheet
+        return navigator.share({ files: [f], title: document.title }).then(function () {
+          trackDownload(); // count only once the share/save actually completes
+        }).catch(function (e) {
+          if (e && e.name === 'AbortError') return; // user dismissed the share sheet — not a download
           throw e;
         });
       }
@@ -72,6 +99,7 @@
       a.download = file;
       document.body.appendChild(a);
       a.click();
+      trackDownload();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     }).catch(function () {
@@ -85,5 +113,14 @@
     document.getElementById('hint').hidden = false;
   }
 </script>
+<!-- GoatCounter visit tracking (account: nexora-myanmar, same as index.html).
+     The pageview path is normalised to /sampler/<sample-slug> so sample
+     views are also countable per book, instead of one raw query-string URL
+     per book title. Download clicks are sent as events by trackDownload()
+     above. -->
+<script>
+  window.goatcounter = { path: '/sampler/' + sampleSlug };
+</script>
+<script data-goatcounter="https://nexora-myanmar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
