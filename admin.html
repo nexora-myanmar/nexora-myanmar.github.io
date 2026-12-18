@@ -116,15 +116,6 @@
     <button class="btn ghost" type="button" id="addArticleBtn">+ ဆောင်းပါးအသစ် ထည့်ရန်</button>
   </div>
 
-  <!-- Bundle -->
-  <div class="card hidden" id="bundleCard">
-    <h2>Launch Bundle ဈေးနှုန်း</h2>
-    <div class="row">
-      <div><label for="bundleWas">မူလဈေး (ကျပ်)</label><input type="number" id="bundleWas" min="0" step="500"></div>
-      <div><label for="bundleNow">အတွဲလိုက်ဈေး (ကျပ်)</label><input type="number" id="bundleNow" min="0" step="500"></div>
-      <div><label>သက်သာမည့်ပမာဏ</label><input type="text" id="bundleSave" disabled></div>
-    </div>
-  </div>
 </div>
 
 <div class="savebar hidden" id="saveBar">
@@ -148,7 +139,7 @@
   };
   var LS_KEY = "nexora_admin_token";
   var token = localStorage.getItem(LS_KEY) || "";
-  var origSource = "", origSha = "", books = [], articles = [], bundle = { was: 33000, now: 25000 };
+  var origSource = "", origSha = "", books = [], articles = [];
   var snapshot = "";
   var loaded = false;
 
@@ -219,14 +210,6 @@
     var arr = (new Function("return [" + inner + "]"))();
     return { arr: arr, start: s, end: e + endMarker.length };
   }
-  function parseBundle(src) {
-    var was = src.match(/<span class="was">([\d,]+) ကျပ်<\/span>/);
-    var now = src.match(/<span class="now">([\d,]+) <small/);
-    return {
-      was: was ? parseInt(was[1].replace(/,/g, ""), 10) : 33000,
-      now: now ? parseInt(now[1].replace(/,/g, ""), 10) : 25000
-    };
-  }
   async function loadSite() {
     if (!token) { show($("loadStatus"), "err", "Token အရင် ထည့်ပါ။"); return; }
     show($("loadStatus"), "info", "GitHub ကနေ ဖတ်နေသည်…");
@@ -239,16 +222,14 @@
       origSha = data.sha;
       books = extractArray(origSource, "BOOKS").arr;
       articles = extractArray(origSource, "ARTICLES").arr;
-      bundle = parseBundle(origSource);
       loaded = true;
-      snapshot = JSON.stringify({ b: books, a: articles, u: bundle });
+      snapshot = JSON.stringify({ b: books, a: articles });
       $("loadInfo").textContent = "ဖတ်ပြီး — စာအုပ် " + books.length + " အုပ် · ဆောင်းပါး " + articles.length + " ခု";
       show($("loadStatus"), "ok", "ဖတ်ပြီးပါပြီ — အောက်မှာ ပြင်နိုင်ပါပြီ။");
       $("booksCard").classList.remove("hidden");
       $("articlesCard").classList.remove("hidden");
-      $("bundleCard").classList.remove("hidden");
       $("saveBar").classList.remove("hidden");
-      renderBooks(); renderArticles(); renderBundle();
+      renderBooks(); renderArticles();
       updateDirty();
     } catch (e) { show($("loadStatus"), "err", "ဖတ်လို့ မရပါ — " + e.message); }
   }
@@ -356,19 +337,10 @@
     renderArticles(); updateDirty();
   });
 
-  /* ---------- bundle UI ---------- */
-  function renderBundle() {
-    $("bundleWas").value = bundle.was;
-    $("bundleNow").value = bundle.now;
-    $("bundleSave").value = fmt(bundle.was - bundle.now) + " ကျပ် သက်သာမည်";
-  }
-  $("bundleWas").addEventListener("input", function () { bundle.was = parseInt(this.value, 10) || 0; $("bundleSave").value = fmt(bundle.was - bundle.now) + " ကျပ် သက်သာမည်"; updateDirty(); });
-  $("bundleNow").addEventListener("input", function () { bundle.now = parseInt(this.value, 10) || 0; $("bundleSave").value = fmt(bundle.was - bundle.now) + " ကျပ် သက်သာမည်"; updateDirty(); });
-
   /* ---------- dirty / save ---------- */
   function updateDirty() {
     if (!loaded) return;
-    var dirty = JSON.stringify({ b: books, a: articles, u: bundle }) !== snapshot;
+    var dirty = JSON.stringify({ b: books, a: articles }) !== snapshot;
     $("saveBtn").disabled = !dirty;
     $("saveMsg").textContent = dirty ? "သိမ်းရန် ပြောင်းလဲမှု ရှိသည် — မသိမ်းရသေးပါ" : "ပြောင်းလဲမှု မရှိပါ — သိမ်းပြီးသား ဖြစ်ပါသည်";
   }
@@ -393,9 +365,6 @@
     var ar = extractArray(src, "ARTICLES");
     var artJS = "var ARTICLES = [\n" + articles.map(function (a) { return "        " + articleToJS(a); }).join(",\n") + "\n      ];";
     src = src.slice(0, ar.start) + artJS + src.slice(ar.end);
-    src = src.replace(/<span class="was">[\d,]+ ကျပ်<\/span>/, '<span class="was">' + fmt(bundle.was) + ' ကျပ်</span>');
-    src = src.replace(/<span class="now">[\d,]+ <small style="font-size:16px;">ကျပ်<\/small><\/span>/, '<span class="now">' + fmt(bundle.now) + ' <small style="font-size:16px;">ကျပ်</small></span>');
-    src = src.replace(/<span class="save">[\d,]+ ကျပ် သက်သာမည်<\/span>/, '<span class="save">' + fmt(bundle.was - bundle.now) + ' ကျပ် သက်သာမည်</span>');
     return src;
   }
   $("saveBtn").addEventListener("click", async function () {
@@ -416,7 +385,7 @@
       var data = await r.json();
       origSha = data.content.sha;
       origSource = newSrc;
-      snapshot = JSON.stringify({ b: books, a: articles, u: bundle });
+      snapshot = JSON.stringify({ b: books, a: articles });
       $("saveMsg").innerHTML = "သိမ်းပြီးပါပြီ ✓ — ၁ မိနစ်ခန့် စောင့်ရင် <a href=\"index.html\">Website</a> မှာ ပြောင်းလဲသွားပါမယ်။";
       updateDirty();
     } catch (e) {
