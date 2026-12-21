@@ -31,7 +31,7 @@
   var page = parseInt(q.get('page') || '1', 10) || 1;
   var book = q.get('book') || '';
   var file = q.get('file') || 'bundle-5-books-sampler.pdf';
-  if (!/^(bundle-5-books-sampler|sample-[a-z0-9-]+|free-sample-myint-myint-tway-ch1)\.pdf$/.test(file)) file = 'bundle-5-books-sampler.pdf';
+  if (!/^(bundle-5-books-sampler|sample-[a-z0-9-]+|free-[a-z0-9-]+|free-sample-myint-myint-tway-ch1)\.pdf$/.test(file)) file = 'bundle-5-books-sampler.pdf';
   var isBundle = file === 'bundle-5-books-sampler.pdf';
   var isFree = file === 'free-sample-myint-myint-tway-ch1.pdf';
   document.getElementById('pdf').src = file + (isBundle ? '#page=' + page : '');
