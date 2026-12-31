@@ -30,6 +30,8 @@
   var q = new URLSearchParams(location.search);
   var page = parseInt(q.get('page') || '1', 10) || 1;
   var book = q.get('book') || '';
+  var price = parseInt(q.get('price') || '', 10);
+  if (!(price >= 0)) price = null;
   var file = q.get('file') || 'bundle-5-books-sampler.pdf';
   if (!/^(bundle-5-books-sampler|sample-[a-z0-9-]+|free-[a-z0-9-]+|free-sample-myint-myint-tway-ch1)\.pdf$/.test(file)) file = 'bundle-5-books-sampler.pdf';
   var isBundle = file === 'bundle-5-books-sampler.pdf';
@@ -55,6 +57,34 @@
   // briefly if it has not arrived yet when the download finishes; give up
   // silently after ~5s (tracking must never break the download).
   var sampleSlug = file.replace(/\.pdf$/, '');
+  // Order button: carry the exact book title + price into the Telegram DM,
+  // same wording as the index.html buy buttons, so the buyer never has to
+  // type which book they want. Free samples hide the button (nothing to buy).
+  var orderBtn = document.getElementById('order');
+  if (price === 0 || /^free-/.test(file) || isFree) {
+    orderBtn.hidden = true;
+  } else if (book) {
+    orderBtn.href = 'https://t.me/Nexoramyanmarmm?text=' + encodeURIComponent(
+      'စာအုပ် မှာယူလိုပါတယ် — ' + book + (price ? ' (' + price.toLocaleString('en-US') + ' ကျပ်)' : ''));
+  }
+  // Count order taps per book as GoatCounter events "order/<slug>", so the
+  // daily report can separate sample views -> order taps -> actual orders.
+  orderBtn.addEventListener('click', function () {
+    var tries = 0;
+    var t = setInterval(function () {
+      if (window.goatcounter && window.goatcounter.count) {
+        clearInterval(t);
+        window.goatcounter.count({
+          path: 'order/' + sampleSlug,
+          title: 'Order tap: ' + (book || file),
+          event: true,
+          no_session: true
+        });
+      } else if (++tries >= 50) {
+        clearInterval(t);
+      }
+    }, 100);
+  });
   function trackDownload() {
     var tries = 0;
     var t = setInterval(function () {

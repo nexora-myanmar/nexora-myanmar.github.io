@@ -1921,9 +1921,9 @@
         var savedTxt = saved[book.id] ? "✓ စာရင်းထဲတွင် ရှိပြီ" : "+ ဖတ်ရန်စာရင်း";
         var buyBtns = "";
         if (book.free && book.sf) {
-          buyBtns = '<a class="mini-btn mini-link gold" href="sampler.html?file=' + book.sf + '&book=' + encodeURIComponent(book.t) + '">အခမဲ့ ဖတ်ရန်</a>';
+          buyBtns = '<a class="mini-btn mini-link gold" href="sampler.html?file=' + book.sf + '&book=' + encodeURIComponent(book.t) + '&price=' + book.price + '">အခမဲ့ ဖတ်ရန်</a>';
         } else if (book.price && book.sf) {
-          buyBtns = '<a class="mini-btn mini-link" href="sampler.html?file=' + book.sf + '&book=' + encodeURIComponent(book.t) + '">နမူနာ စာမြည်း</a>' +
+          buyBtns = '<a class="mini-btn mini-link" href="sampler.html?file=' + book.sf + '&book=' + encodeURIComponent(book.t) + '&price=' + book.price + '">နမူနာ စာမြည်း</a>' +
             '<a class="mini-btn mini-link gold" href="https://t.me/Nexoramyanmarmm?text=' + encodeURIComponent('စာအုပ် မှာယူလိုပါတယ် — ' + book.t + ' (' + fmtPrice(book.price) + ' ကျပ်)') + '" target="_blank" rel="noopener">ဝယ်ရန်</a>';
         } else if (book.price) {
           buyBtns = '<a class="mini-btn mini-link gold" href="https://t.me/Nexoramyanmarmm?text=' + encodeURIComponent('စာအုပ် မှာယူလိုပါတယ် — ' + book.t + ' (' + fmtPrice(book.price) + ' ကျပ်)') + '" target="_blank" rel="noopener">ဝယ်ရန်</a>';
@@ -2009,12 +2009,12 @@
         var samBtn = document.getElementById("modalSampler");
         if (book.free) {
           buyBtn.textContent = "အခမဲ့ ဖတ်ရန်";
-          buyBtn.href = book.sf ? "sampler.html?file=" + book.sf + "&book=" + encodeURIComponent(book.t) : "#free";
+          buyBtn.href = book.sf ? "sampler.html?file=" + book.sf + "&book=" + encodeURIComponent(book.t) + "&price=" + book.price : "#free";
           samBtn.hidden = true;
         } else if (book.price) {
           buyBtn.textContent = "ဝယ်ရန်";
           buyBtn.href = "https://t.me/Nexoramyanmarmm?text=" + encodeURIComponent("စာအုပ် မှာယူလိုပါတယ် — " + book.t + " (" + fmtPrice(book.price) + " ကျပ်)");
-          if (book.sf) { samBtn.href = "sampler.html?file=" + book.sf + "&book=" + encodeURIComponent(book.t); samBtn.hidden = false; }
+          if (book.sf) { samBtn.href = "sampler.html?file=" + book.sf + "&book=" + encodeURIComponent(book.t) + "&price=" + book.price; samBtn.hidden = false; }
           else { samBtn.hidden = true; }
         } else {
           buyBtn.textContent = "Telegram မှ မှာယူရန်";
